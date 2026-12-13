@@ -1,0 +1,938 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>YouCut Video Editing Lab | Student Guide</title>
+<style>
+:root{--navy:#13294b;--blue:#2459a6;--gold:#f2b632;--ink:#1d2939;--muted:#667085;--bg:#f4f7fb;--card:#fff;--line:#dce4ef;--green:#16794b;--red:#b42318;--teal:#17a398;--purple:#8b4fc9}
+*{box-sizing:border-box}body{margin:0;font-family:Arial,Helvetica,sans-serif;background:var(--bg);color:var(--ink);line-height:1.55}
+header{background:linear-gradient(120deg,#13294b,#2459a6);color:#fff;padding:28px 20px}
+.hero{max-width:1120px;margin:auto}.eyebrow{text-transform:uppercase;letter-spacing:1.5px;font-size:.75rem;color:#ffe09a;font-weight:bold}
+h1{font-size:clamp(2rem,5vw,3.3rem);line-height:1.08;margin:8px 0}.hero p{max-width:720px;color:#e5edfb;font-size:1.08rem}
+.herobtns{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+nav{background:#fff;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5;overflow-x:auto}
+.navinner{max-width:1120px;margin:auto;display:flex;gap:6px;padding:8px 12px;white-space:nowrap}
+nav a{color:var(--navy);text-decoration:none;padding:9px 12px;border-radius:8px;font-size:.9rem;font-weight:bold}nav a:hover{background:#edf3ff}
+main{max-width:1120px;margin:24px auto;padding:0 16px}.intro{background:#fff7e5;border-left:5px solid var(--gold);padding:14px 18px;border-radius:10px;margin-bottom:22px}
+.alert{background:#fdecea;border-left:5px solid var(--red);padding:14px 18px;border-radius:10px;margin:14px 0}
+.section{margin:34px 0;scroll-margin-top:76px}.section h2{color:var(--navy);font-size:1.7rem;margin-bottom:6px}.sub{color:var(--muted);margin-top:0}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(245px,1fr));gap:16px}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;box-shadow:0 3px 12px #18345b0a}
+.card h3{margin:0 0 7px;color:var(--navy)}.tag{display:inline-block;background:#eaf1ff;color:#214f91;border-radius:99px;padding:3px 9px;font-size:.75rem;font-weight:bold;margin-bottom:8px}
+.step{display:flex;gap:12px;margin:14px 0}.num{flex:0 0 30px;height:30px;border-radius:50%;background:var(--gold);display:grid;place-items:center;font-weight:bold;color:#172b4d}
+button,select,input,textarea{font:inherit}button{background:var(--blue);color:white;border:0;padding:10px 14px;border-radius:9px;font-weight:bold;cursor:pointer}button:hover{filter:brightness(1.08)}button.secondary{background:#eaf1ff;color:#214f91}button.gold{background:var(--gold);color:#172b4d}button.small{padding:6px 10px;font-size:.85rem}button.danger{background:#fdecea;color:var(--red)}
+label{font-weight:bold;font-size:.92rem;display:block;margin:10px 0 4px}input[type=range]{width:100%;accent-color:var(--blue)}
+input[type=text],input[type=number],select,textarea{width:100%;padding:10px;border:1px solid #bac8d9;border-radius:8px;background:#fff;color:var(--ink)}textarea{min-height:80px;resize:vertical}
+.preview{background:#101827;color:white;border-radius:12px;min-height:180px;display:grid;place-items:center;text-align:center;padding:18px;position:relative;overflow:hidden}
+.preview .scene{font-size:3.3rem}.preview small{color:#d6e0f0}.overlay{position:absolute;bottom:15px;left:8px;right:8px;font-size:1.1rem;font-weight:bold;text-shadow:0 2px 4px #000}
+.timeline{background:#17243a;padding:14px;border-radius:12px;color:#fff;margin-top:12px}.track{height:34px;border-radius:7px;background:repeating-linear-gradient(90deg,#6e8db7 0 42px,#91aed5 42px 45px);position:relative;margin:10px 0;overflow:hidden}
+.selection{position:absolute;top:0;bottom:0;background:#f2b632aa;border-left:4px solid #ffd66b;border-right:4px solid #ffd66b}
+.playhead{position:absolute;top:-3px;bottom:-3px;width:3px;background:#ff655f;left:50%}
+.controls{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px;margin-top:14px}
+.result{padding:10px 12px;background:#eef8f2;border-radius:8px;color:#155d3c;margin-top:10px}
+.result.bad{background:#fdecea;color:var(--red)}.result.warn{background:#fff4dc;color:#7a4b00}
+.quizq{border-top:1px solid var(--line);padding:12px 0}.quizq p{font-weight:bold;margin:0 0 8px}.quizq label{font-weight:normal;display:inline-flex;align-items:center;gap:7px;margin:5px 12px 5px 0}
+.quizq .explain{display:none;font-size:.92rem;padding:8px 10px;border-radius:8px;margin-top:6px}.quizq.right .explain{display:block;background:#eef8f2;color:#155d3c}.quizq.wrong .explain{display:block;background:#fdecea;color:var(--red)}
+.glossary{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px}.term{background:#fff;border:1px solid var(--line);border-radius:10px;padding:12px}.term b{color:var(--navy)}.term p{margin:4px 0 0;color:#475467;font-size:.92rem}
+footer{background:var(--navy);color:#e5edfb;padding:25px 18px;text-align:center;margin-top:45px}a{color:#2459a6}
+/* figures */
+.fig{background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px;margin:14px 0}.fig svg{width:100%;height:auto;display:block}.fig figcaption{color:#475467;font-size:.9rem;margin-top:8px}
+.card .fig{margin:12px 0;border-color:#e8eef6}
+/* checklists */
+ul.checklist{list-style:none;padding:0;margin:8px 0}
+ul.checklist li{border:1px solid var(--line);border-radius:9px;margin:6px 0;background:#fff;transition:background .15s}
+ul.checklist li label{display:flex;gap:10px;align-items:flex-start;font-weight:normal;margin:0;padding:9px 11px;cursor:pointer;font-size:.95rem}
+ul.checklist input{width:20px;height:20px;flex:0 0 20px;margin-top:1px;accent-color:var(--green);cursor:pointer}
+ul.checklist li.done{background:#eef8f2;border-color:#b7e1c9}ul.checklist li.done span{color:#4b6a5a;text-decoration:line-through;text-decoration-color:#8cc4a5}
+.progress{display:flex;align-items:center;gap:10px;margin:10px 0 4px}.progress .bar{flex:1;height:10px;background:#e4eaf3;border-radius:99px;overflow:hidden}.progress .bar span{display:block;height:100%;width:0;background:var(--green);transition:width .2s}.progress small{font-weight:bold;color:var(--green);white-space:nowrap}
+/* event facts */
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px;margin:12px 0}
+.fact{background:var(--navy);color:#fff;border-radius:12px;padding:14px;text-align:center}.fact b{display:block;font-size:1.7rem;color:var(--gold)}.fact span{font-size:.88rem;color:#dfe8f7}
+/* tables / tools */
+.tablewrap{overflow-x:auto}table.tool{width:100%;border-collapse:collapse;min-width:640px}table.tool th{background:#eaf1ff;color:var(--navy);text-align:left;padding:8px;font-size:.85rem}table.tool td{padding:6px;border-bottom:1px solid var(--line);vertical-align:top}table.tool input[type=text],table.tool select{padding:7px;font-size:.9rem}table.tool td.c{text-align:center}
+.planrow{display:grid;grid-template-columns:1fr 90px;gap:8px;margin:6px 0;align-items:center}
+.meter{height:18px;background:#e4eaf3;border-radius:99px;overflow:hidden;margin-top:10px}.meter span{display:block;height:100%;background:var(--green);transition:width .2s}
+.timerbox{background:#101827;color:#fff;border-radius:14px;padding:20px;text-align:center}.timerbox .phase{color:#ffe09a;font-weight:bold;letter-spacing:1px;text-transform:uppercase}.timerbox .clock{font-size:clamp(3rem,12vw,5.5rem);font-weight:bold;font-variant-numeric:tabular-nums;line-height:1.1;margin:6px 0}
+.timerbox.warn{background:#7a4b00}.timerbox.over{background:#7a1a12}.timerbox .msg{min-height:1.4em;color:#dfe8f7}
+.phases{display:flex;gap:6px;justify-content:center;flex-wrap:wrap;margin:10px 0}.phases span{padding:4px 10px;border-radius:99px;background:#22324d;font-size:.82rem}.phases span.on{background:var(--gold);color:#172b4d;font-weight:bold}
+.btnrow{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.qcard{background:#101827;color:#fff;border-radius:14px;padding:22px;min-height:120px;display:grid;place-items:center;text-align:center;font-size:1.2rem;font-weight:bold}
+.outline-row{border-left:4px solid var(--gold);padding:4px 0 4px 12px;margin:12px 0}.outline-row .time{color:var(--muted);font-size:.85rem;font-weight:bold}
+.score-row{display:grid;grid-template-columns:1fr 200px;gap:10px;align-items:center;border-top:1px solid var(--line);padding:10px 0}.score-row p{margin:2px 0 0;color:#475467;font-size:.88rem}
+.pill{display:inline-block;padding:2px 9px;border-radius:99px;font-size:.78rem;font-weight:bold;background:#eaf1ff;color:#214f91;margin-right:4px}
+@media(max-width:600px){main{padding:0 12px}.card{padding:15px}.hero{padding:0 4px}.preview{min-height:155px}.score-row{grid-template-columns:1fr}.planrow{grid-template-columns:1fr 78px}}
+@media print{nav,.herobtns,button,.noprint{display:none!important}body{background:#fff}.card,.fig{box-shadow:none;break-inside:avoid}header{background:#fff;color:#000}header p,.eyebrow{color:#333}.section{break-inside:auto}}
+</style>
+</head>
+<body>
+<header><div class="hero"><div class="eyebrow">Student learning lab • Grade 8 • FBLA Exploring Digital Video Production</div><h1>Make a Video.<br>Tell a Story.</h1><p>Learn YouCut, plan a two-minute documentary about a community hero, and get ready to present it to FBLA judges. Your checklists and planning work save automatically on this device.</p>
+<div class="herobtns"><a href="#rules"><button class="gold" type="button">See the event rules</button></a><a href="#plan"><button class="secondary" type="button">Plan my video</button></a><button class="secondary" type="button" onclick="window.print()">Print this guide</button></div></div></header>
+<nav><div class="navinner">
+<a href="#start">Start Here</a><a href="#rules">Event Rules</a><a href="#workflow">First Edit</a><a href="#tools">Core Tools</a><a href="#filming">Filming Basics</a><a href="#advanced">Advanced Editing</a><a href="#plan">Plan My Video</a><a href="#fbla">Score Guide</a><a href="#present">Presentation Prep</a><a href="#practice">Practice Lab</a><a href="#quiz">Check Yourself</a><a href="#project">Final Project</a><a href="#glossary">Key Terms</a>
+</div></nav>
+<main>
+<div class="intro"><b>Important:</b> This website is a learning guide, not the YouCut app. The practice activities are simulations. Button names and tool locations can look different on iPhone and Android, or after an app update. Checkmarks and notes are saved only in this browser on this device. Clearing your browser data erases them.</div>
+
+<section class="section" id="start"><h2>1. Start Here: What is YouCut?</h2><p class="sub">YouCut is a free video-editing app for phones and tablets. It helps you turn video clips and photos into one finished video.</p>
+<div class="grid">
+<div class="card"><span class="tag">Before editing</span><h3>Gather your media</h3><p>Choose video clips, photos, and audio that you are allowed to use. Put them in a sensible order before you begin.</p></div>
+<div class="card"><span class="tag">While editing</span><h3>Build your story</h3><p>Remove parts you do not need, arrange clips, add words or music, and make the video easy to follow.</p></div>
+<div class="card"><span class="tag">When finished</span><h3>Export your video</h3><p>Export means creating the final video file so you can watch or share it outside the editor.</p></div>
+</div>
+<figure class="fig"><svg viewBox="0 0 760 110" role="img" aria-label="Five-step workflow: Plan, Film, Edit, Review, Export">
+<defs><marker id="ar" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#667085"/></marker></defs>
+<g font-family="Arial" text-anchor="middle">
+<rect x="8" y="20" width="128" height="72" rx="12" fill="#13294b"/><text x="72" y="52" fill="#fff" font-size="21" font-weight="bold">Plan</text><text x="72" y="76" fill="#ffe09a" font-size="14">story + shot list</text>
+<rect x="166" y="20" width="128" height="72" rx="12" fill="#2459a6"/><text x="230" y="52" fill="#fff" font-size="21" font-weight="bold">Film</text><text x="230" y="76" fill="#e5edfb" font-size="14">interview + B-roll</text>
+<rect x="324" y="20" width="128" height="72" rx="12" fill="#17a398"/><text x="388" y="52" fill="#fff" font-size="21" font-weight="bold">Edit</text><text x="388" y="76" fill="#eafffb" font-size="14">in YouCut</text>
+<rect x="482" y="20" width="128" height="72" rx="12" fill="#8b4fc9"/><text x="546" y="52" fill="#fff" font-size="21" font-weight="bold">Review</text><text x="546" y="76" fill="#f3e9ff" font-size="14">watch + fix</text>
+<rect x="640" y="20" width="112" height="72" rx="12" fill="#f2b632"/><text x="696" y="52" fill="#172b4d" font-size="21" font-weight="bold">Export</text><text x="696" y="76" fill="#172b4d" font-size="14">test + submit</text>
+<g stroke="#667085" stroke-width="3" marker-end="url(#ar)"><line x1="138" y1="56" x2="162" y2="56"/><line x1="296" y1="56" x2="320" y2="56"/><line x1="454" y1="56" x2="478" y2="56"/><line x1="612" y1="56" x2="636" y2="56"/></g></g></svg>
+<figcaption>Every strong video follows the same path. Most of the quality comes from planning and filming well, not from effects.</figcaption></figure>
+<div class="card"><h3>Learning goals</h3><p>By the end of this lab you should be able to:</p>
+<ul class="checklist" data-list="goals">
+<li>Name and use the core YouCut tools: trim, split, text, audio, transitions, speed, and export.</li>
+<li>Film clear interviews and useful B-roll using good framing and sound.</li>
+<li>Plan a story that fits in two minutes.</li>
+<li>Use at least one advanced technique (PIP, keyframes, filters, effects) for a clear reason.</li>
+<li>Explain your planning, tools, and techniques to judges in a 7-minute presentation.</li>
+</ul></div>
+</section>
+
+<section class="section" id="rules"><h2>2. FBLA Event Rules at a Glance</h2>
+<p class="sub">Summary of the 2026–2027 middle school guidelines for Exploring Digital Video Production. Your adviser has the official guidelines and Georgia deadlines. Always follow those if anything here is different.</p>
+<div class="facts">
+<div class="fact"><b>2:00</b><span>maximum video length, credits included</span></div>
+<div class="fact"><b>1–3</b><span>students per team</span></div>
+<div class="fact"><b>3 min</b><span>set-up (no talking to judges)</span></div>
+<div class="fact"><b>7 min</b><span>presentation, with a 1-minute warning</span></div>
+<div class="fact"><b>3 min</b><span>judges' questions</span></div>
+</div>
+<div class="card"><span class="tag">2026–2027 topic</span><h3>Community Heroes: Making a Difference Every Day</h3>
+<p>Make a video about one person whose job or volunteer service helps your local community. It could be a volunteer, first responder, teacher, nonprofit leader, healthcare worker, business owner, coach, or someone else who serves others. Your video should:</p>
+<ul><li>Show what this person does day to day.</li><li>Show how their work helps the community.</li><li>Explain why their work matters.</li><li>Inspire viewers to recognize, support, or join people who serve.</li></ul></div>
+<div class="grid2" style="margin-top:16px">
+<div class="card"><h3>Part 1: The video (pre-judged)</h3>
+<ul><li>Judges score your video <b>before</b> the conference. The highest scores advance to the live presentation round.</li>
+<li>Maximum length is <b>two minutes</b>. Any video creation app is allowed, including YouCut.</li>
+<li>All content must be original and made for this competition. If you use anything copyrighted (music, images, logos), you must document it.</li>
+<li><b>No QR codes</b> in the video.</li>
+<li>Your adviser and other adults may <b>not</b> help make the project. Only team members plan, film, and edit it.</li>
+<li>You submit a <b>link</b>. If judges cannot open it, the video scores zero. On YouTube, set it to <b>Unlisted</b>, not Private. On Google Drive, share it with anyone who has the link.</li>
+</ul></div>
+<div class="card"><h3>Part 2: The presentation (finalists)</h3>
+<ul><li>You must <b>play your video</b> during the presentation. Plan for it to use about 2 of your 7 minutes.</li>
+<li>You must explain four things: <b>Planning</b>, <b>Creation</b>, <b>Tools and Equipment</b>, and <b>Techniques</b> (with examples of effects, transitions, or layouts you used).</li>
+<li><b>No internet and no power outlets.</b> Download your video to your device and charge everything fully.</li>
+<li>Use one or two of your own devices (laptop, tablet, phone, or a laptop-sized monitor). If you use two, one faces the judges.</li>
+<li>No projectors and no external speakers. Sound must come from your device.</li>
+<li>Links and QR codes may be displayed but judges will not click or scan them. Nothing may be left with the judges.</li>
+<li>On a team, every member should speak.</li></ul></div>
+</div>
+<figure class="fig"><svg viewBox="0 0 760 250" role="img" aria-label="Presentation room layout: judges on one side of the table, team on the other, one device facing judges">
+<g font-family="Arial" text-anchor="middle">
+<circle cx="300" cy="38" r="20" fill="#8b4fc9"/><circle cx="380" cy="38" r="20" fill="#8b4fc9"/><circle cx="460" cy="38" r="20" fill="#8b4fc9"/><text x="380" y="82" font-size="17" fill="#1d2939" font-weight="bold">Judges</text>
+<rect x="210" y="98" width="340" height="80" rx="8" fill="#e8d9bd" stroke="#b49a6a"/><text x="250" y="170" font-size="14" fill="#6b5530" text-anchor="start">Table (provided)</text>
+<rect x="290" y="108" width="84" height="46" rx="4" fill="#13294b"/><text x="332" y="136" fill="#fff" font-size="13">Video</text>
+<path d="M332 104 l-9 -10 h18 z" fill="#13294b"/>
+<rect x="410" y="122" width="70" height="40" rx="4" fill="#2459a6"/><text x="445" y="147" fill="#fff" font-size="13">Notes</text>
+<path d="M445 166 l-9 10 h18 z" fill="#2459a6"/>
+<circle cx="330" cy="215" r="20" fill="#f2b632"/><circle cx="430" cy="215" r="20" fill="#f2b632"/><text x="380" y="248" font-size="17" fill="#1d2939" font-weight="bold">Your team</text>
+<g text-anchor="start" font-size="15" fill="#b42318" font-weight="bold"><text x="580" y="110">✘ No projector</text><text x="580" y="136">✘ No speakers</text><text x="580" y="162">✘ No internet</text><text x="580" y="188">✘ No power</text></g>
+<g text-anchor="start" font-size="15" fill="#16794b" font-weight="bold"><text x="20" y="120">✔ 1–2 devices</text><text x="20" y="146">✔ Visual aids</text><text x="20" y="172">✔ Clicker OK</text></g>
+</g></svg>
+<figcaption>What the presentation table looks like. The device showing your video faces the judges. A second device can face you for notes.</figcaption></figure>
+</section>
+
+<section class="section" id="workflow"><h2>3. Your First Edit: Step by Step</h2><p class="sub">Use this order for a simple school video.</p>
+<div class="card">
+<div class="step"><div class="num">1</div><div><b>Open YouCut and start a project.</b><br>Tap the option to create a new project. Allow access to the photos or videos you want to use.</div></div>
+<div class="step"><div class="num">2</div><div><b>Select your clips.</b><br>Choose the video clips and photos for your story. Tap the checkmark or next button to add them.</div></div>
+<div class="step"><div class="num">3</div><div><b>Put clips in order.</b><br>Look at the timeline. This is where your clips are arranged from beginning to end. Press and hold a clip to move it.</div></div>
+<div class="step"><div class="num">4</div><div><b>Trim and split.</b><br>Trim removes extra time from the beginning or end. Split cuts one clip into separate pieces.</div></div>
+<div class="step"><div class="num">5</div><div><b>Add finishing touches.</b><br>Add a title, music, or a transition only when it helps the story.</div></div>
+<div class="step"><div class="num">6</div><div><b>Preview, then export.</b><br>Watch the whole video. Check spelling, sound, clip order, and timing. Then choose Save or Export.</div></div>
+</div>
+<figure class="fig"><svg viewBox="0 0 760 330" role="img" aria-label="Diagram of an editing screen: preview window on top, timeline below with text, overlay, main video, and music tracks and a red playhead">
+<g font-family="Arial">
+<rect x="180" y="8" width="400" height="152" rx="10" fill="#101827"/>
+<circle cx="330" cy="68" r="24" fill="#f2c9a0"/><rect x="296" y="94" width="68" height="66" rx="18" fill="#2459a6"/>
+<rect x="468" y="22" width="96" height="58" rx="4" fill="#17a398" stroke="#fff" stroke-width="3"/><text x="516" y="57" fill="#fff" font-size="14" text-anchor="middle">PIP photo</text>
+<rect x="196" y="118" width="170" height="28" rx="3" fill="#13294b"/><rect x="196" y="118" width="7" height="28" fill="#f2b632"/><text x="212" y="137" fill="#fff" font-size="14" font-weight="bold">Name • Role</text>
+<text x="170" y="40" font-size="15" fill="#1d2939" text-anchor="end" font-weight="bold">Preview</text><text x="170" y="60" font-size="13" fill="#667085" text-anchor="end">what viewers see</text>
+<text x="10" y="198" font-size="15" fill="#1d2939" font-weight="bold">Text</text>
+<text x="10" y="234" font-size="15" fill="#1d2939" font-weight="bold">Overlay / PIP</text>
+<text x="10" y="272" font-size="15" fill="#1d2939" font-weight="bold">Main video</text>
+<text x="10" y="309" font-size="15" fill="#1d2939" font-weight="bold">Music / audio</text>
+<rect x="170" y="180" width="580" height="148" fill="#f4f7fb" rx="6"/>
+<rect x="196" y="184" width="170" height="22" rx="4" fill="#8b4fc9"/>
+<rect x="300" y="220" width="150" height="22" rx="4" fill="#17a398"/>
+<rect x="172" y="254" width="150" height="30" rx="4" fill="#2459a6"/><rect x="326" y="254" width="200" height="30" rx="4" fill="#3a6fbf"/><rect x="530" y="254" width="218" height="30" rx="4" fill="#2459a6"/>
+<rect x="172" y="294" width="576" height="26" rx="4" fill="#16794b" opacity=".85"/>
+<line x1="350" y1="172" x2="350" y2="326" stroke="#e5484d" stroke-width="3"/><path d="M342 170 h16 l-8 10 z" fill="#e5484d"/>
+<text x="596" y="120" font-size="14" fill="#e5484d" font-weight="bold">Red line =</text><text x="596" y="138" font-size="14" fill="#e5484d" font-weight="bold">playhead</text>
+</g></svg>
+<figcaption>Anatomy of the editing screen. Layers stack on the timeline: whatever sits under the red playhead is what appears in the preview. Higher layers (text, overlays) sit on top of the main video.</figcaption></figure>
+</section>
+
+<section class="section" id="tools"><h2>4. Core YouCut Tools</h2><p class="sub">Learn what each tool does and when to use it.</p>
+<figure class="fig"><svg viewBox="0 0 760 195" role="img" aria-label="Trim removes the ends of a clip. Split cuts one clip into two pieces.">
+<g font-family="Arial">
+<text x="20" y="26" font-size="19" font-weight="bold" fill="#13294b">TRIM</text>
+<rect x="20" y="40" width="50" height="40" fill="#c9d3e0"/><rect x="300" y="40" width="50" height="40" fill="#c9d3e0"/><rect x="70" y="40" width="230" height="40" fill="#2459a6"/>
+<g stroke="#8a97ab" stroke-width="2"><line x1="20" y1="40" x2="70" y2="80"/><line x1="45" y1="40" x2="70" y2="65"/><line x1="20" y1="60" x2="45" y2="80"/><line x1="300" y1="40" x2="350" y2="80"/><line x1="325" y1="40" x2="350" y2="65"/><line x1="300" y1="60" x2="325" y2="80"/></g>
+<path d="M185 90 v18" stroke="#667085" stroke-width="3"/><path d="M177 106 l8 10 l8 -10 z" fill="#667085"/>
+<rect x="70" y="122" width="230" height="40" fill="#2459a6"/><text x="185" y="187" font-size="15" fill="#475467" text-anchor="middle">Removes time from the start or end</text>
+<text x="410" y="26" font-size="19" font-weight="bold" fill="#13294b">SPLIT</text>
+<rect x="410" y="40" width="330" height="40" fill="#2459a6"/><line x1="575" y1="32" x2="575" y2="88" stroke="#e5484d" stroke-width="3" stroke-dasharray="6 4"/><text x="583" y="32" font-size="18">✂</text>
+<path d="M575 90 v18" stroke="#667085" stroke-width="3"/><path d="M567 106 l8 10 l8 -10 z" fill="#667085"/>
+<rect x="410" y="122" width="158" height="40" fill="#2459a6"/><rect x="582" y="122" width="158" height="40" fill="#f2b632"/><text x="575" y="187" font-size="15" fill="#475467" text-anchor="middle">Cuts one clip into two pieces you can move</text>
+</g></svg></figure>
+<div class="grid">
+<div class="card"><h3>✂️ Trim</h3><p>Shortens a clip by removing time from its start or end.</p><b>Example:</b> Remove the few seconds when the camera was pointed at the floor.</div>
+<div class="card"><h3>🔪 Split</h3><p>Cuts one clip into two or more pieces at a chosen point.</p><b>Example:</b> Separate the part where you explain a project from the part where you show it.</div>
+<div class="card"><h3>🔗 Merge / Join</h3><p>Places clips together in one video project.</p><b>Example:</b> Join an introduction, demonstration, and conclusion.</div>
+<div class="card"><h3>🎵 Music & Audio</h3><p>Adds music, sound effects, or a recorded voice-over. You can adjust volume and fade sound in or out.</p><b>Tip:</b> Keep music quiet enough that people can hear the speaker.</div>
+<div class="card"><h3>🔇 Noise reduction</h3><p>Some versions include a tool to reduce background noise, such as fans or wind.</p><b>Tip:</b> It helps, but it cannot fix bad recordings. Film in a quiet place first.</div>
+<div class="card"><h3>🔤 Text</h3><p>Adds titles, labels, or captions on the screen.</p><b>Example:</b> Show the name and role of the person you interview.</div>
+<div class="card"><h3>✨ Filters & Adjust</h3><p>Changes the look of a video, such as its color, brightness, or style.</p><b>Tip:</b> Choose a look that makes the video clear. Do not overdo it.</div>
+<div class="card"><h3>↔️ Transitions</h3><p>Changes how one clip moves into the next.</p><b>Example:</b> Use a simple fade between two scenes. Too many transitions can distract viewers.</div>
+<div class="card"><h3>⏩ Speed</h3><p>Makes a clip play faster or slower. YouCut can go from very slow motion (0.2×) to very fast (100×).</p><b>Example:</b> Speed up a long setup process or slow down a quick movement.</div>
+<div class="card"><h3>📐 Crop & Ratio</h3><p>Changes which part of the picture is visible or the shape of the video frame.</p><b>Example:</b> A wide 16:9 frame fills a laptop screen, which is how judges will watch.</div>
+<div class="card"><h3>🖼️ PIP / Overlay</h3><p>Places another video or picture on top of the main video.</p><b>Example:</b> Show a small photo of the volunteer at work while they describe it.</div>
+<div class="card"><h3>🎯 Keyframes</h3><p>Marks points where a layer's position, size, or zoom changes. The app moves it smoothly between the points.</p><b>Example:</b> A slow zoom into an old photograph.</div>
+<div class="card"><h3>💬 Auto Captions</h3><p>Uses speech recognition to turn spoken words into on-screen text. Always check the words for mistakes.</p><b>Tip:</b> Names and technical words may need correction.</div>
+<div class="card"><h3>📤 Export</h3><p>Creates the final video file. Choose a suitable resolution (1080p is a safe choice).</p><b>Tip:</b> Watch the exported file before turning it in.</div>
+</div>
+<figure class="fig"><svg viewBox="0 0 760 225" role="img" aria-label="Aspect ratios: 16:9 wide, 9:16 tall, 1:1 square">
+<g font-family="Arial" text-anchor="middle">
+<rect x="20" y="20" width="300" height="169" rx="6" fill="#2459a6"/><text x="170" y="112" fill="#fff" font-size="26" font-weight="bold">16:9</text>
+<rect x="370" y="20" width="95" height="169" rx="6" fill="#8a97ab"/><text x="417" y="112" fill="#fff" font-size="22" font-weight="bold">9:16</text>
+<rect x="520" y="20" width="169" height="169" rx="6" fill="#8a97ab"/><text x="604" y="112" fill="#fff" font-size="24" font-weight="bold">1:1</text>
+<text x="170" y="215" font-size="16" fill="#16794b" font-weight="bold">✔ Wide: fills a laptop screen</text>
+<text x="417" y="215" font-size="15" fill="#475467">Tall: phone apps</text>
+<text x="604" y="215" font-size="15" fill="#475467">Square: social posts</text>
+</g></svg><figcaption>Pick your shape before you film. Hold the phone sideways for 16:9.</figcaption></figure>
+</section>
+
+<section class="section" id="filming"><h2>5. Filming Basics: Get Good Footage First</h2>
+<p class="sub">Editing cannot fix shaky, dark, or noisy footage. These habits make the biggest difference.</p>
+<figure class="fig"><svg viewBox="0 0 760 230" role="img" aria-label="Three shot sizes: wide shot, medium shot, close-up">
+<defs><clipPath id="f1"><rect x="10" y="10" width="230" height="150" rx="6"/></clipPath><clipPath id="f2"><rect x="265" y="10" width="230" height="150" rx="6"/></clipPath><clipPath id="f3"><rect x="520" y="10" width="230" height="150" rx="6"/></clipPath></defs>
+<g clip-path="url(#f1)"><rect x="10" y="10" width="230" height="150" fill="#cfe3ff"/><rect x="10" y="122" width="230" height="40" fill="#8fbf7a"/><rect x="150" y="55" width="70" height="70" fill="#b98b67"/><rect x="170" y="90" width="18" height="32" fill="#6b4a33"/><path d="M145 58 l40 -25 l40 25z" fill="#8a4b3a"/><circle cx="90" cy="100" r="8" fill="#f2c9a0"/><rect x="83" y="108" width="14" height="22" rx="5" fill="#2459a6"/></g>
+<g clip-path="url(#f2)"><rect x="265" y="10" width="230" height="150" fill="#dfe8f7"/><circle cx="380" cy="62" r="27" fill="#f2c9a0"/><rect x="335" y="92" width="90" height="100" rx="26" fill="#2459a6"/></g>
+<g clip-path="url(#f3)"><rect x="520" y="10" width="230" height="150" fill="#dfe8f7"/><ellipse cx="635" cy="200" rx="100" ry="58" fill="#2459a6"/><circle cx="635" cy="88" r="56" fill="#f2c9a0"/><circle cx="615" cy="80" r="5" fill="#1d2939"/><circle cx="655" cy="80" r="5" fill="#1d2939"/><path d="M618 108 q17 12 34 0" stroke="#1d2939" stroke-width="3" fill="none"/></g>
+<g font-family="Arial" text-anchor="middle"><text x="125" y="186" font-size="18" font-weight="bold" fill="#13294b">Wide shot</text><text x="125" y="208" font-size="14" fill="#475467">Shows the place</text>
+<text x="380" y="186" font-size="18" font-weight="bold" fill="#13294b">Medium shot</text><text x="380" y="208" font-size="14" fill="#475467">Waist up: interviews</text>
+<text x="635" y="186" font-size="18" font-weight="bold" fill="#13294b">Close-up</text><text x="635" y="208" font-size="14" fill="#475467">Faces, hands, details</text></g>
+</svg><figcaption>Shot sizes. Judges look for variety. Mix wide, medium, and close-up shots instead of one long talking head.</figcaption></figure>
+<figure class="fig"><svg viewBox="0 0 760 250" role="img" aria-label="Rule of thirds: subject placed on a third line looking into open space, compared to a centered subject with too much headroom">
+<g font-family="Arial">
+<rect x="10" y="10" width="360" height="203" rx="6" fill="#dfe8f7"/>
+<g stroke="#2459a6" stroke-width="1.5" stroke-dasharray="6 5" opacity=".7"><line x1="130" y1="10" x2="130" y2="213"/><line x1="250" y1="10" x2="250" y2="213"/><line x1="10" y1="77.7" x2="370" y2="77.7"/><line x1="10" y1="145.3" x2="370" y2="145.3"/></g>
+<circle cx="130" cy="80" r="30" fill="#f2c9a0"/><circle cx="142" cy="74" r="4" fill="#1d2939"/><rect x="85" y="112" width="92" height="101" rx="26" fill="#2459a6"/>
+<path d="M180 175 h120" stroke="#16794b" stroke-width="3"/><path d="M298 168 l12 7 l-12 7z" fill="#16794b"/><text x="190" y="198" font-size="15" fill="#16794b" font-weight="bold">looking room</text>
+<rect x="390" y="10" width="360" height="203" rx="6" fill="#eceff3"/>
+<circle cx="570" cy="135" r="24" fill="#f2c9a0"/><circle cx="562" cy="130" r="3.5" fill="#1d2939"/><circle cx="578" cy="130" r="3.5" fill="#1d2939"/><rect x="535" y="160" width="70" height="60" rx="20" fill="#8a97ab"/>
+<text x="190" y="240" font-size="15" text-anchor="middle" fill="#16794b" font-weight="bold">✔ Eyes near the top third line</text>
+<text x="570" y="240" font-size="15" text-anchor="middle" fill="#b42318" font-weight="bold">✘ Small, centered, too much headroom</text>
+</g></svg><figcaption>Rule of thirds. Place the person on a third line and leave space in the direction they are looking. Have them look at the interviewer, just beside the camera, not into the lens.</figcaption></figure>
+<div class="grid">
+<div class="card"><h3>📱 Steady camera</h3><p>Use a tripod, a stack of books, or brace your elbows against your body. Turn on stabilization if your phone has it.</p></div>
+<div class="card"><h3>💡 Light the face</h3><p>Face the person toward a window or light. Avoid filming with a bright window behind them, which makes their face dark.</p></div>
+<div class="card"><h3>🎙️ Clean sound</h3><p>Film in a quiet room, keep the phone close (or use a clip-on mic), and turn off fans. Record 10 seconds of silence in the room to help with editing.</p></div>
+<div class="card"><h3>🎞️ Get B-roll</h3><p>Film the person doing their work: hands, tools, the people they help, signs, the location. You will need far more B-roll than you think.</p></div>
+<div class="card"><h3>✋ Get permission</h3><p>Ask the person, and anyone else who appears on camera, for permission to film. Ask your teacher about release forms, especially for children.</p></div>
+<div class="card"><h3>🔁 Film each shot twice</h3><p>Hold every shot for at least 10 seconds and film a second take. Extra footage gives you choices when editing.</p></div>
+</div>
+</section>
+
+<section class="section" id="advanced"><h2>6. Advanced Editing: Step-by-Step Tutorials</h2>
+<p class="sub">These techniques can make a video look more polished. YouCut's buttons may move or have different names after an update. Look for the tool name or a similar icon.</p>
+<div class="intro"><b>Editor rule:</b> Every effect must have a reason. Use it to help the audience understand, notice, or feel something. If it only makes the video look busy, remove it. Judges will ask why you used each technique.</div>
+
+<div class="card">
+<span class="tag">Tutorial 1 • Picture-in-Picture (PIP)</span><h3>Put a second video or photo on top of the main video</h3>
+<p><b>Best for:</b> Showing a close-up, map, photograph, diagram, or behind-the-scenes view while the main video continues.</p>
+<ol>
+<li>Open your project and place your main video on the timeline.</li>
+<li>Move the playhead to the part where the extra image or video should appear.</li>
+<li>Find <b>PIP</b>, <b>Overlay</b>, or a similar option in the editing toolbar.</li>
+<li>Choose a photo or video from your device and add it.</li>
+<li>On the preview screen, use two fingers to resize it. Drag it to a corner or another place where it does not cover important action.</li>
+<li>Use the overlay's timeline bar to shorten or lengthen how long it appears. Drag its ends to adjust.</li>
+<li>Tap the overlay and look for options such as border, mask, animation, or opacity. Use only what improves the shot.</li>
+<li>Play the section. Make sure viewers can still see the main video and understand the overlay.</li>
+</ol>
+<figure class="fig"><svg viewBox="0 0 760 250" role="img" aria-label="Good PIP: small photo in the corner. Bad PIP: large photo covering the speaker's face.">
+<g font-family="Arial">
+<rect x="10" y="10" width="360" height="203" rx="6" fill="#33445e"/><circle cx="150" cy="90" r="32" fill="#f2c9a0"/><rect x="104" y="124" width="92" height="89" rx="26" fill="#2459a6"/>
+<rect x="262" y="22" width="96" height="60" rx="4" fill="#17a398" stroke="#fff" stroke-width="3"/><text x="310" y="58" font-size="14" fill="#fff" text-anchor="middle">photo</text>
+<rect x="390" y="10" width="360" height="203" rx="6" fill="#33445e"/><circle cx="530" cy="90" r="32" fill="#f2c9a0"/><rect x="484" y="124" width="92" height="89" rx="26" fill="#2459a6"/>
+<rect x="455" y="40" width="240" height="140" rx="4" fill="#17a398" stroke="#fff" stroke-width="3" opacity=".96"/><text x="575" y="116" font-size="16" fill="#fff" text-anchor="middle">photo</text>
+<text x="190" y="240" font-size="15" text-anchor="middle" fill="#16794b" font-weight="bold">✔ Small, in a corner, face visible</text>
+<text x="570" y="240" font-size="15" text-anchor="middle" fill="#b42318" font-weight="bold">✘ Covers the speaker</text>
+</g></svg></figure>
+<p><b>FBLA-quality example:</b> While the main video shows a community volunteer speaking, add a small PIP photo of the volunteer helping at a community event. The picture proves and supports the story.</p>
+<p><b>Avoid:</b> Making the PIP so large that it hides the main action, using unrelated images, or leaving it on screen longer than needed.</p>
+</div>
+
+<div class="card" style="margin-top:14px">
+<span class="tag">Tutorial 2 • Filters and image adjustment</span><h3>Create a consistent look</h3>
+<p><b>Best for:</b> Making clips recorded in different places or lighting look like they belong in the same video.</p>
+<ol>
+<li>Tap a clip on the timeline so its editing tools appear.</li>
+<li>Choose <b>Filter</b> to preview preset looks. Swipe through choices and compare them.</li>
+<li>Pick a filter that matches the feeling of the story. A warm look may feel welcoming; a cooler look may feel calm or serious.</li>
+<li>If a strength slider appears, lower the strength if the effect looks too strong.</li>
+<li>For more control, open <b>Adjust</b> and make small changes to brightness, contrast, saturation, or similar settings.</li>
+<li>Repeat carefully on other clips. Try to keep skin tones and colors looking natural and consistent.</li>
+<li>Preview clips back-to-back. If one clip suddenly looks much brighter or more colorful, adjust it.</li>
+</ol>
+<div class="grid"><div class="preview"><div><div class="scene">🌤️</div><b>Natural color</b><br><small>Clear and realistic</small></div></div><div class="preview" style="background:#3a2412"><div><div class="scene">🌅</div><b>Warm color</b><br><small>Golden, welcoming mood</small></div></div></div>
+<p><b>FBLA-quality example:</b> Use one gentle color style throughout an interview and its supporting footage. The audience should notice the person and story, not a distracting filter.</p>
+<p><b>Avoid:</b> A different dramatic filter on every clip, over-saturated colors, or filters that make faces look unnatural.</p>
+</div>
+
+<div class="card" style="margin-top:14px">
+<span class="tag">Tutorial 3 • Music fade in and fade out</span><h3>Make music enter and leave smoothly</h3>
+<p><b>Best for:</b> A polished opening and ending, and smooth background music under narration.</p>
+<ol>
+<li>Tap <b>Music</b> or <b>Audio</b>, then choose a track you are allowed to use.</li>
+<li>Add the track. It appears as an audio strip on the timeline below the video.</li>
+<li>Tap the audio strip to open its controls.</li>
+<li>Find <b>Volume</b> or <b>Fade</b>. Some versions show Fade in and Fade out options inside the volume controls.</li>
+<li>Set a short fade-in so the music grows from quiet to its normal level instead of starting suddenly.</li>
+<li>Set a fade-out near the end so the music becomes quiet before the video ends.</li>
+<li>Lower the music under speech. If the music is one long strip, split it where the speaking starts and ends so you can set a lower volume for those pieces.</li>
+<li>Check the ending. The music should finish smoothly and should not cut off in the middle of a beat or word.</li>
+</ol>
+<figure class="fig"><svg viewBox="0 0 760 225" role="img" aria-label="Audio mix: music fades in, drops under the voice, rises between lines, and fades out">
+<g font-family="Arial">
+<text x="10" y="72" font-size="16" font-weight="bold" fill="#13294b">Voice</text>
+<rect x="100" y="40" width="650" height="56" rx="6" fill="#f4f7fb"/>
+<rect x="200" y="48" width="180" height="40" rx="5" fill="#2459a6"/><text x="290" y="73" font-size="14" fill="#fff" text-anchor="middle">Interview speech</text>
+<rect x="470" y="48" width="170" height="40" rx="5" fill="#2459a6"/><text x="555" y="73" font-size="14" fill="#fff" text-anchor="middle">Interview speech</text>
+<text x="10" y="160" font-size="16" font-weight="bold" fill="#13294b">Music</text>
+<rect x="100" y="115" width="650" height="78" rx="6" fill="#f4f7fb"/>
+<path d="M110 190 L170 128 L192 128 L205 170 L380 170 L398 133 L458 133 L472 170 L640 170 L658 136 L690 136 L748 190 Z" fill="#16794b" opacity=".75"/>
+<g font-size="14" fill="#475467" text-anchor="middle"><text x="140" y="215">Fade in</text><text x="292" y="215">Lower under voice</text><text x="428" y="215">Up between lines</text><text x="710" y="215">Fade out</text></g>
+</g></svg><figcaption>The music's shape. It dips whenever someone speaks, a technique called "ducking."</figcaption></figure>
+<p><b>FBLA-quality example:</b> Start soft instrumental music under the opening title, lower it while the person speaks, then bring it up slightly during a montage and fade it out at the end.</p>
+<p><b>Avoid:</b> Music louder than speech, sudden starts or stops, songs with lyrics that compete with the speaker, or music you do not have permission to use. FBLA requires original content, so the safest choice is music you create yourself (for example, in GarageBand or BandLab) or music whose license allows use, listed in your credits.</p>
+</div>
+
+<div class="card" style="margin-top:14px">
+<span class="tag">Tutorial 4 • Special effects (FX)</span><h3>Add effects with a purpose</h3>
+<p><b>Best for:</b> Highlighting a moment, creating a mood, or helping viewers focus on an important detail.</p>
+<ol>
+<li>Tap the clip where the effect should happen.</li>
+<li>Look for <b>Effects</b>, <b>FX</b>, or a similar tool. Depending on the version, effects may be applied to a clip or placed as a layer.</li>
+<li>Preview the effect before applying it. Ask: Does it fit the story and make this moment clearer?</li>
+<li>Apply it, then use the timeline or duration controls to limit it to the exact moment you want.</li>
+<li>If there is an intensity slider, start low. Increase only if the effect genuinely needs more strength.</li>
+<li>Play the clip before and after the effect. The change should feel intentional, not random.</li>
+<li>Remove any effect that makes the footage hard to see, distracts from the subject, or looks out of place.</li>
+</ol>
+<p><b>Effects worth learning:</b> a subtle glow or highlight for emphasis; a blur or mosaic to hide private information (faces of bystanders, addresses, license plates); a slow-motion moment to show an important action; a keyframed zoom to focus attention; and a clean title animation for an opening.</p>
+<p><b>FBLA-quality example:</b> Briefly slow down a meaningful action or use a restrained zoom to highlight a detail that supports the person's community impact. Do not stack several effects on the same shot just to show off.</p>
+
+<h3 style="margin-top:22px">Three special effects to master</h3>
+<p>Learn these three. Each one solves a real problem in a Community Heroes video, so you can explain to the judges <b>why</b> you used it.</p>
+
+<div class="card" style="margin-top:12px;background:#fbfcfe">
+<span class="tag">Effect 1 • Blur / Mosaic</span><h3>Hide private information</h3>
+<p><b>What it does:</b> Blurs or pixelates one area of the picture, such as a face, a name tag, a street address, a license plate, or a computer screen.</p>
+<p><b>When to use it:</b> Someone in the background did not give permission to be filmed, or the footage shows private information. Food pantries, hospitals, and schools often need this.</p>
+<ol>
+<li>Move the playhead to the first moment the private item appears.</li>
+<li>Tap <b>Effects</b> (or <b>FX</b>) and look for <b>Mosaic</b> or <b>Blur</b>. On some versions it is in the PIP or Sticker area instead.</li>
+<li>Add the effect. A box appears on the preview screen.</li>
+<li>Drag the box over the item you need to hide. Pinch to resize it so it fully covers the item, with a little extra around the edges.</li>
+<li>Choose a strength high enough that the face or words cannot be read.</li>
+<li>Drag the ends of the effect's timeline bar so it lasts exactly as long as the item is on screen.</li>
+<li>If the person or camera moves, add <b>keyframes</b>: move the playhead forward, drag the box to the new spot, and repeat until the box follows the item.</li>
+<li>Play the clip frame by frame at the start and end. The private item should never show, not even for an instant.</li>
+</ol>
+<p><b>FBLA-quality example:</b> While the volunteer hands out groceries, blur the faces of the families receiving food. Tell the judges: "We blurred the families' faces to protect their privacy."</p>
+<p><b>Avoid:</b> Blurring the main subject, using a box much bigger than needed, or a blur that slips off the face when the person moves.</p>
+</div>
+
+<div class="card" style="margin-top:12px;background:#fbfcfe">
+<span class="tag">Effect 2 • Green screen (Chroma key) or Remove Background</span><h3>Put a person in front of a new background</h3>
+<p><b>What it does:</b> Removes the background behind a person so you can place them over another video or photo.</p>
+<p><b>When to use it:</b> Your team records a short narrator intro or outro and wants to stand "in front of" footage of the hero at work.</p>
+<p><b>Filming tips first:</b> Stand in front of a smooth green or blue background, such as a sheet or poster board. Light the background evenly with no wrinkles or shadows. Do not wear green (or blue, if the background is blue), or parts of you will disappear. Stand a few feet in front of the background.</p>
+<ol>
+<li>Put the <b>new background</b> (the footage of your hero) on the main timeline.</li>
+<li>Move the playhead to where the narrator should appear, then add your green-screen clip using <b>PIP</b>.</li>
+<li>Resize the PIP clip so it fills the screen, or place the narrator off to one side.</li>
+<li>Tap the PIP clip and choose <b>Chroma</b> (Chroma key).</li>
+<li>Use the color picker to tap the green area. The green should disappear.</li>
+<li>Move the <b>strength</b> or <b>intensity</b> slider slowly until the green is gone but the narrator's edges look clean.</li>
+<li>No green screen? Try <b>Remove Background</b> or <b>Cutout</b> (AI) instead. It works best with a plain wall and good light.</li>
+<li>Play it. Check the edges of the hair, hands, and shoulders. If they flicker or have a green outline, adjust the slider or film again with better lighting.</li>
+</ol>
+<p><b>FBLA-quality example:</b> A student narrator appears in the corner over footage of the firefighter washing the truck and says, "This is what an ordinary Tuesday looks like for Captain Lee."</p>
+<p><b>Avoid:</b> Uneven lighting, a wrinkled background, or using the effect on the hero's own interview. Real locations make interviews more believable.</p>
+</div>
+
+<div class="card" style="margin-top:12px;background:#fbfcfe">
+<span class="tag">Effect 3 • Flashback look (Film / Retro effect)</span><h3>Show that something happened in the past</h3>
+<p><b>What it does:</b> Gives clips or photos an older look, with grain, faded color, black and white, or a film frame. Viewers immediately understand that they are seeing the past.</p>
+<p><b>When to use it:</b> Your hero shares old photos or videos, such as the first year they coached or the day the shelter opened.</p>
+<ol>
+<li>Add the old photos or clips to the timeline in the order they happened. For photos, give each one 3–5 seconds.</li>
+<li>Tap the first old clip, then tap <b>Effects</b> or <b>FX</b>. Look in categories such as <b>Film</b>, <b>Retro</b>, or <b>Vintage</b>.</li>
+<li>Preview a few choices. Pick one gentle look, such as light film grain or faded color. Alternatively, use <b>Filter</b> and choose a black-and-white or sepia filter.</li>
+<li>Drag the effect's ends so it covers only the flashback section. If it applies to one clip at a time, use the same effect on every flashback clip.</li>
+<li>Add a <b>Dissolve</b> transition going into the flashback and another coming back out. This signals "going back in time" and "returning to today."</li>
+<li>Optional: add a short text label, such as <b>"2012"</b> or <b>"The first food drive,"</b> in the corner.</li>
+<li>Play the whole section. The change into and out of the flashback should be clear but not jarring.</li>
+</ol>
+<p><b>FBLA-quality example:</b> The coach says, "When I started, we had six players and no field." Dissolve into a faded old team photo with a slow keyframe zoom, then dissolve back to today's full team practicing.</p>
+<p><b>Avoid:</b> Putting the old-film look on present-day footage, mixing several different retro effects, or making photos so dark or grainy they are hard to see.</p>
+</div>
+
+<figure class="fig"><svg viewBox="0 0 760 250" role="img" aria-label="Three effects compared: mosaic hides a bystander's face; chroma key removes a green background; a film effect makes an old photo look like a memory">
+<defs><clipPath id="fx1"><rect x="10" y="10" width="236" height="150" rx="6"/></clipPath><clipPath id="fx2"><rect x="262" y="10" width="236" height="150" rx="6"/></clipPath><clipPath id="fx3"><rect x="514" y="10" width="236" height="150" rx="6"/></clipPath></defs>
+<g clip-path="url(#fx1)"><rect x="10" y="10" width="236" height="150" fill="#dfe8f7"/><circle cx="80" cy="70" r="24" fill="#f2c9a0"/><rect x="48" y="96" width="64" height="70" rx="20" fill="#2459a6"/>
+<g><rect x="160" y="48" width="12" height="12" fill="#c9a585"/><rect x="172" y="48" width="12" height="12" fill="#e3bb98"/><rect x="184" y="48" width="12" height="12" fill="#b8916f"/><rect x="196" y="48" width="12" height="12" fill="#d9b18e"/><rect x="160" y="60" width="12" height="12" fill="#e3bb98"/><rect x="172" y="60" width="12" height="12" fill="#a8825f"/><rect x="184" y="60" width="12" height="12" fill="#e8c4a2"/><rect x="196" y="60" width="12" height="12" fill="#c9a585"/><rect x="160" y="72" width="12" height="12" fill="#b8916f"/><rect x="172" y="72" width="12" height="12" fill="#d9b18e"/><rect x="184" y="72" width="12" height="12" fill="#c9a585"/><rect x="196" y="72" width="12" height="12" fill="#e3bb98"/><rect x="160" y="84" width="12" height="12" fill="#d9b18e"/><rect x="172" y="84" width="12" height="12" fill="#c9a585"/><rect x="184" y="84" width="12" height="12" fill="#a8825f"/><rect x="196" y="84" width="12" height="12" fill="#b8916f"/></g>
+<rect x="158" y="96" width="52" height="70" rx="18" fill="#8b4fc9"/></g>
+<g clip-path="url(#fx2)"><rect x="262" y="10" width="118" height="150" fill="#2fbf4a"/><rect x="380" y="10" width="118" height="150" fill="#c96b3c"/><rect x="380" y="110" width="118" height="50" fill="#7a3f22"/><rect x="420" y="70" width="60" height="40" rx="4" fill="#b42318"/><circle cx="380" cy="72" r="24" fill="#f2c9a0"/><rect x="348" y="98" width="64" height="70" rx="20" fill="#f2b632"/><line x1="380" y1="10" x2="380" y2="160" stroke="#fff" stroke-width="3" stroke-dasharray="7 5"/></g>
+<g clip-path="url(#fx3)"><rect x="514" y="10" width="236" height="150" fill="#2b2118"/><rect x="544" y="26" width="176" height="118" fill="#cbb48f"/><circle cx="600" cy="80" r="16" fill="#8f7756"/><rect x="584" y="96" width="32" height="40" rx="10" fill="#7a6448"/><circle cx="660" cy="80" r="16" fill="#8f7756"/><rect x="644" y="96" width="32" height="40" rx="10" fill="#7a6448"/>
+<g fill="#2b2118" opacity=".35"><circle cx="560" cy="40" r="1.5"/><circle cx="700" cy="60" r="1.5"/><circle cx="630" cy="130" r="1.5"/><circle cx="575" cy="110" r="1.2"/><circle cx="690" cy="120" r="1.2"/><circle cx="640" cy="45" r="1.2"/></g><line x1="612" y1="26" x2="606" y2="144" stroke="#f5e9d2" stroke-width="1" opacity=".6"/><text x="706" y="40" font-family="Arial" font-size="13" fill="#2b2118" font-weight="bold" text-anchor="end">2012</text></g>
+<g font-family="Arial" text-anchor="middle"><text x="128" y="186" font-size="17" font-weight="bold" fill="#13294b">1. Blur / Mosaic</text><text x="128" y="208" font-size="14" fill="#475467">Hides a bystander's face</text>
+<text x="380" y="186" font-size="17" font-weight="bold" fill="#13294b">2. Chroma key</text><text x="380" y="208" font-size="14" fill="#475467">Before: green · After: new scene</text>
+<text x="632" y="186" font-size="17" font-weight="bold" fill="#13294b">3. Flashback look</text><text x="632" y="208" font-size="14" fill="#475467">Faded color + grain = the past</text></g>
+</svg><figcaption>The three effects at a glance. Each one answers a story question: Who must stay private? Where is the narrator? When did this happen?</figcaption></figure>
+
+<div class="card" style="margin-top:12px"><h3>Effects practice checklist</h3>
+<ul class="checklist" data-list="fxpractice">
+<li>I added a Mosaic or Blur that stays on a moving face for the whole shot.</li>
+<li>I removed a green background cleanly with Chroma key, or tried Remove Background.</li>
+<li>I made a flashback section with one consistent retro look and dissolves in and out.</li>
+<li>I can explain to a judge why I used each effect in one sentence.</li>
+</ul></div>
+</div>
+
+<div class="card" style="margin-top:14px">
+<span class="tag">Tutorial 5 • Keyframe zoom ("Ken Burns" effect)</span><h3>Bring still photos to life</h3>
+<p><b>Best for:</b> Old photographs, newspaper clippings, or event photos the person shares with you.</p>
+<ol>
+<li>Add the photo to the timeline and give it 4–6 seconds.</li>
+<li>Move the playhead to the start of the photo. Tap the photo, then tap the <b>keyframe</b> button (often a diamond icon) to add a keyframe.</li>
+<li>Move the playhead to the end of the photo.</li>
+<li>Pinch to zoom in slightly on the most important part (a face, a sign). A second keyframe is added.</li>
+<li>Play it back. The photo should drift slowly toward the detail. If it moves too fast, zoom in less.</li>
+</ol>
+<p><b>Why judges like it:</b> It turns a still image into motion and shows you understand keyframes, an advanced skill.</p>
+</div>
+
+<div class="card" style="margin-top:14px">
+<span class="tag">Tutorial 6 • Transitions</span><h3>Connect clips so the story flows</h3>
+<ol>
+<li>Place two clips next to each other on the main timeline.</li>
+<li>Tap the small transition icon between the clips.</li>
+<li>Preview a simple transition such as fade, dissolve, or wipe.</li>
+<li>Adjust its duration. Keep it short enough that the story does not feel slow.</li>
+<li>Use the same transition style for similar scene changes. Use a different one only when there is a clear reason.</li>
+<li>Watch the cut with the sound on. Check that the picture and audio both feel smooth.</li>
+</ol>
+<figure class="fig"><svg viewBox="0 0 760 150" role="img" aria-label="A cut switches clips instantly. A dissolve overlaps them briefly.">
+<defs><linearGradient id="dis" x1="0" x2="1"><stop offset="0" stop-color="#2459a6"/><stop offset="1" stop-color="#f2b632"/></linearGradient></defs>
+<g font-family="Arial">
+<text x="10" y="56" font-size="17" font-weight="bold" fill="#13294b">Cut</text>
+<rect x="130" y="30" width="290" height="40" fill="#2459a6"/><rect x="420" y="30" width="330" height="40" fill="#f2b632"/><text x="275" y="56" font-size="14" fill="#fff" text-anchor="middle">Clip A</text><text x="585" y="56" font-size="14" fill="#172b4d" text-anchor="middle">Clip B</text>
+<text x="10" y="116" font-size="17" font-weight="bold" fill="#13294b">Dissolve</text>
+<rect x="130" y="90" width="260" height="40" fill="#2459a6"/><rect x="390" y="90" width="80" height="40" fill="url(#dis)"/><rect x="470" y="90" width="280" height="40" fill="#f2b632"/><text x="260" y="116" font-size="14" fill="#fff" text-anchor="middle">Clip A</text><text x="610" y="116" font-size="14" fill="#172b4d" text-anchor="middle">Clip B</text>
+</g></svg><figcaption>A cut is instant and works for most edits. A dissolve blends two clips and can signal a change in time or place.</figcaption></figure>
+<p><b>FBLA-quality example:</b> Use a simple dissolve to move from an interview to older photos, then a clean cut to return to the present. The transition helps viewers understand the time change.</p>
+<p><b>Avoid:</b> A different flashy transition between every clip. Smooth editing is more impressive than a pile of effects.</p>
+</div>
+
+<div class="card" style="margin-top:14px">
+<span class="tag">Tutorial 7 • Text, titles, and captions</span><h3>Make important information easy to read</h3>
+<ol>
+<li>Move the playhead to where the words should appear.</li>
+<li>Tap <b>Text</b> and type a short title, name, location, or key fact.</li>
+<li>Choose a clear font. Use a size large enough to read on a laptop from a few feet away.</li>
+<li>Use strong contrast between the letters and the background. Add a shadow or simple text background if needed.</li>
+<li>Place the text away from faces and important action.</li>
+<li>Adjust the text layer's timeline length so it stays on screen long enough to read aloud twice.</li>
+<li>Check spelling, names, dates, and captions. Correct automatic caption mistakes.</li>
+</ol>
+<figure class="fig"><svg viewBox="0 0 760 300" role="img" aria-label="Example lower third: name and role in a bar at the bottom left, away from the face">
+<g font-family="Arial"><rect x="130" y="10" width="500" height="281" rx="8" fill="#33445e"/><circle cx="440" cy="110" r="46" fill="#f2c9a0"/><rect x="378" y="156" width="124" height="135" rx="34" fill="#2459a6"/>
+<rect x="150" y="212" width="262" height="56" rx="4" fill="#13294b" opacity=".95"/><rect x="150" y="212" width="8" height="56" fill="#f2b632"/>
+<text x="172" y="236" font-size="22" font-weight="bold" fill="#fff">Ms. Rivera</text><text x="172" y="258" font-size="16" fill="#ffe09a">Food pantry volunteer</text></g>
+</svg><figcaption>A "lower third" introduces the person: name on the first line, role on the second, in the lower part of the frame and away from the face.</figcaption></figure>
+<p><b>FBLA-quality example:</b> When introducing the person, show their name and role. When showing community work, use a short label to explain what viewers are seeing.</p>
+</div>
+
+<div class="card" style="margin-top:14px">
+<span class="tag">Tutorial 8 • Speed and slow motion</span><h3>Change the pace of a moment</h3>
+<ol>
+<li>Tap the clip you want to change.</li><li>Choose <b>Speed</b> and select normal, slower, or faster playback.</li>
+<li>Use slow motion for a short action that deserves attention, not for an entire interview.</li>
+<li>Speed up repetitive footage, such as setting up an event, only if viewers can still understand what is happening.</li>
+<li>Preview the sound. If changing speed makes voices sound strange, mute that clip's original audio and use a voice-over or music instead.</li>
+</ol>
+<p><b>FBLA-quality example:</b> A brief slow-motion shot can emphasize a volunteer handing out supplies. Keep interviews at a natural speed.</p>
+</div>
+</section>
+
+<section class="section" id="plan"><h2>7. Plan My Video: Pre-Production Tools</h2>
+<p class="sub">Judges ask how you planned. These tools create the planning materials you can show in your presentation. Everything saves automatically on this device. Print the page to bring paper copies.</p>
+
+<div class="card"><h3>Tool A: Two-minute runtime planner</h3>
+<p>Two minutes goes fast. Give each part of your story a time budget in seconds. Credits count toward the two minutes.</p>
+<div id="planner"></div>
+<div class="meter"><span id="planMeter"></span></div>
+<div class="result" id="planResult"></div>
+<div class="btnrow"><button class="secondary small" type="button" id="planReset">Reset to suggested times</button></div>
+</div>
+
+<div class="card" style="margin-top:16px"><h3>Tool B: Interview question bank</h3>
+<p>Check 6–8 questions to ask. Ask open questions that cannot be answered with yes or no. Ask the person to include your question in their answer ("I started volunteering because…") so you can cut your own voice out.</p>
+<ul class="checklist" data-list="questions">
+<li>What do you do, and how long have you been doing it?</li>
+<li>Walk me through a normal day. What happens first?</li>
+<li>What made you want to start serving in this way?</li>
+<li>Who do you help, and what changes for them because of your work?</li>
+<li>Tell me about one person or moment you will never forget.</li>
+<li>What is the hardest part of what you do?</li>
+<li>What keeps you going on difficult days?</li>
+<li>What would our community be missing if no one did this work?</li>
+<li>How could a middle school student help or get involved?</li>
+<li>What do you wish more people knew about your work?</li>
+<li>Who else could tell us about the difference you make? (Interview them too.)</li>
+</ul></div>
+
+<div class="card" style="margin-top:16px"><h3>Tool C: Shot list</h3>
+<p>List every shot before you film. Check each one off as you get it. Aim for a mix of shot sizes and plenty of B-roll.</p>
+<div class="tablewrap"><table class="tool" id="shotTable"><thead><tr><th style="width:40px">#</th><th style="width:150px">Shot type</th><th>What we see</th><th>Audio / notes</th><th style="width:60px">Got it</th><th style="width:44px"></th></tr></thead><tbody></tbody></table></div>
+<div class="btnrow"><button class="secondary small" type="button" id="addShot">+ Add shot</button><span class="result" id="shotCount" style="margin:0;padding:6px 10px"></span></div>
+</div>
+
+<div class="card" style="margin-top:16px"><h3>Tool D: Source log and credits builder</h3>
+<p>Record every item you did not create yourself, such as music, photos the person gave you, or fonts. FBLA requires copyrighted material to be documented. Then build your end credits.</p>
+<div class="tablewrap"><table class="tool" id="srcTable"><thead><tr><th>Item</th><th style="width:130px">Type</th><th>Creator / where it came from</th><th>Permission or license</th><th style="width:44px"></th></tr></thead><tbody></tbody></table></div>
+<div class="btnrow"><button class="secondary small" type="button" id="addSrc">+ Add source</button></div>
+<div class="grid2" style="margin-top:6px">
+<div><label for="crTeam">Produced by (team names)</label><input type="text" id="crTeam" data-save="crTeam" placeholder="e.g., Jordan Lee and Ava Smith"></div>
+<div><label for="crHero">Featuring (name and role)</label><input type="text" id="crHero" data-save="crHero" placeholder="e.g., Ms. Rivera, food pantry volunteer"></div>
+</div>
+<div class="btnrow"><button type="button" id="buildCredits">Build my credits</button><button class="secondary" type="button" id="copyCredits">Copy</button></div>
+<label for="creditsOut">Credits text (type this into a Text layer at the end of your video)</label><textarea id="creditsOut" rows="7" readonly></textarea>
+</div>
+</section>
+
+<section class="section" id="fbla"><h2>8. FBLA Score Guide: Edit Like a Competitor</h2>
+<p class="sub">This guide connects editing choices to the skills FBLA judges look for. It is a coaching checklist, not a replacement for the official rating sheet. Ask your adviser for the official rating sheets.</p>
+<div class="grid">
+<div class="card"><h3>1. Strong concept and story</h3><p>Make the topic obvious to someone who knows nothing about the person.</p><ul><li>Introduce the person and their role.</li><li>Show their daily responsibilities.</li><li>Show the community need they serve.</li><li>Explain who benefits and how.</li><li>End with an inspiring message or call to action.</li></ul></div>
+<div class="card"><h3>2. Advanced production skills</h3><p>Show a variety of techniques, but make each one count.</p><ul><li>Use more than one camera angle or shot size.</li><li>Include meaningful B-roll (supporting footage).</li><li>Use PIP, overlays, or keyframes to add proof or context.</li><li>Use titles, captions, and purposeful effects.</li><li>Keep the editing smooth and consistent.</li></ul></div>
+<div class="card"><h3>3. Professional sound and visuals</h3><ul><li>Record clear speech in a quiet place.</li><li>Keep background music below the voice.</li><li>Fade music in and out.</li><li>Keep colors, fonts, and framing consistent.</li><li>Use effects only when they improve meaning.</li></ul></div>
+<div class="card"><h3>4. Originality and copyright</h3><ul><li>Film your own interviews and supporting footage.</li><li>Use music, photos, and graphics you created or have permission to use.</li><li>Log every outside source in the source log.</li><li>Add readable end credits that identify creators and acknowledge outside materials.</li><li>Do not assume music is free just because it is online or inside an app.</li></ul></div>
+<div class="card"><h3>5. Flow and editing quality</h3><ul><li>Give the video a clear beginning, middle, and end.</li><li>Remove repeated ideas and long pauses.</li><li>Use cuts and transitions that fit the scene.</li><li>Make every shot connect to the main message.</li><li>Finish with a memorable conclusion.</li></ul></div>
+<div class="card"><h3>6. Submission and presentation</h3><ul><li>Stay at or under two minutes.</li><li>Test your video link while signed out.</li><li>Prepare to explain planning, creation, tools, and techniques.</li><li>Be ready to show examples of how a technique improved the story.</li><li>Practice answering questions about your choices.</li></ul></div>
+</div>
+<div class="card" style="margin-top:14px"><h3>Suggested story structure</h3>
+<div class="step"><div class="num">1</div><div><b>Hook and introduction</b><br>Open with a powerful image, short quote, or question. Identify the person with a lower third.</div></div>
+<div class="step"><div class="num">2</div><div><b>A day in their work</b><br>Show the person's daily responsibilities. Use B-roll while their interview plays.</div></div>
+<div class="step"><div class="num">3</div><div><b>The need and the impact</b><br>Explain the need they help meet and who benefits. Use a specific example, fact, or quote.</div></div>
+<div class="step"><div class="num">4</div><div><b>Why it matters</b><br>Explain why their contributions are important to the community.</div></div>
+<div class="step"><div class="num">5</div><div><b>Inspiration and credits</b><br>End with what viewers can learn or do. Add source and production credits.</div></div>
+</div>
+<div class="card" style="margin-top:14px"><h3>Self-score: How ready is my video?</h3>
+<p>Rate your current cut honestly. Areas below "Meets" show up in your to-do list. This is a practice tool, not the official rating sheet.</p>
+<div id="selfScore"></div>
+<div class="result" id="selfResult"></div>
+</div>
+<div class="card" style="margin-top:14px"><h3>Final judge-ready quality check</h3>
+<ul class="checklist" data-list="judgeready">
+<li>The video is 2:00 or shorter, including credits.</li>
+<li>A viewer can identify the topic without an explanation.</li>
+<li>The video shows the person's daily responsibilities.</li>
+<li>The video clearly shows how the person helps the community and why it matters.</li>
+<li>Interview audio is clear and music never covers speech.</li>
+<li>There is a variety of useful shots, not just talking heads.</li>
+<li>PIP, filters, transitions, and effects support the message.</li>
+<li>Titles and captions are readable and error-free.</li>
+<li>The story has a strong opening, logical middle, and memorable ending.</li>
+<li>Credits identify creators and acknowledge outside content.</li>
+<li>There are no QR codes anywhere in the video.</li>
+<li>The team can explain its design decisions and editing process.</li>
+</ul></div>
+</section>
+
+<section class="section" id="present"><h2>9. Presentation Prep</h2>
+<p class="sub">If your video advances, you present it live. Practice with the real timing until it feels easy.</p>
+<div class="grid2">
+<div class="card"><h3>Practice timer</h3>
+<div class="timerbox" id="timerBox"><div class="phases" id="phaseTags"><span>Set-up 3:00</span><span>Presentation 7:00</span><span>Q&amp;A 3:00</span></div><div class="phase" id="phaseName">Set-up</div><div class="clock" id="clock">3:00</div><div class="msg" id="timerMsg">Set up silently. Do not talk to the judges yet.</div></div>
+<div class="btnrow"><button type="button" id="tStart">Start</button><button class="secondary" type="button" id="tNext">Next part</button><button class="secondary" type="button" id="tReset">Reset</button></div>
+<label style="font-weight:normal;display:flex;gap:8px;align-items:center"><input type="checkbox" id="tAuto" checked style="width:18px;height:18px"> Move to the next part automatically</label>
+</div>
+<div class="card"><h3>Practice judge questions</h3>
+<p>Tap for a random question. Answer out loud in about 30 seconds. Use specific examples from your video.</p>
+<div class="qcard" id="qCard">Tap "New question" to start.</div>
+<div class="btnrow"><button type="button" id="qNext">New question</button></div>
+</div>
+</div>
+<div class="card" style="margin-top:16px"><h3>Presentation outline (7 minutes)</h3>
+<p>The four required parts are marked <span class="pill">Required</span>. Write your talking points. They save automatically.</p>
+<div class="outline-row"><div class="time">0:00–0:30</div><b>Introduction</b> — Who you are and who your community hero is.<textarea data-save="o_intro" placeholder="Our video features…"></textarea></div>
+<div class="outline-row"><div class="time">0:30–2:30</div><b>Play the video</b> — Play from your downloaded file, not a link. Turn the device volume up first.</div>
+<div class="outline-row"><div class="time">2:30–3:30</div><span class="pill">Required</span><b>Project planning</b> — How you chose the person and planned the video. Show your runtime plan, question list, and shot list.<textarea data-save="o_plan" placeholder="We chose… because… We planned by…"></textarea></div>
+<div class="outline-row"><div class="time">3:30–4:45</div><span class="pill">Required</span><b>Project creation</b> — How you filmed, edited, assembled the pieces, and produced the final version. Mention problems you solved.<textarea data-save="o_create" placeholder="We filmed on… We edited by… One problem we solved was…"></textarea></div>
+<div class="outline-row"><div class="time">4:45–5:30</div><span class="pill">Required</span><b>Tools and equipment</b> — Apps (YouCut, music app) and equipment (phone model, tripod, microphone). Say why you chose them.<textarea data-save="o_tools" placeholder="We used YouCut because… We used a tripod to…"></textarea></div>
+<div class="outline-row"><div class="time">5:30–6:30</div><span class="pill">Required</span><b>Techniques used</b> — Give 2–3 specific examples (PIP, keyframe zoom, ducking, lower thirds, transitions) and explain how each one made the story clearer.<textarea data-save="o_tech" placeholder="At 0:45 we used PIP to… The keyframe zoom on the photo…"></textarea></div>
+<div class="outline-row"><div class="time">6:30–7:00</div><b>Conclusion</b> — What you learned and the message you want viewers to remember.<textarea data-save="o_close" placeholder="Making this video taught us…"></textarea></div>
+</div>
+<div class="grid2" style="margin-top:16px">
+<div class="card"><h3>Pack list for presentation day</h3>
+<ul class="checklist" data-list="pack">
+<li>Video downloaded to the presenting device and tested with Wi-Fi turned off.</li>
+<li>All devices fully charged (there is no power at the table).</li>
+<li>Backup copy of the video on a second device.</li>
+<li>Device volume turned up and tested in a room (no external speakers allowed).</li>
+<li>Do Not Disturb turned on so notifications do not pop up.</li>
+<li>Printed planning materials: runtime plan, shot list, storyboard, source log.</li>
+<li>Note cards or notes on the second device.</li>
+<li>Conference nametag and clothing that meets the FBLA dress code.</li>
+</ul></div>
+<div class="card"><h3>Presentation skills</h3>
+<ul class="checklist" data-list="skills">
+<li>We practiced the full presentation with the timer at least three times.</li>
+<li>We can set up silently in under 3 minutes.</li>
+<li>Every team member has a speaking part.</li>
+<li>We look at the judges, not at our screens.</li>
+<li>We use video terms correctly (B-roll, PIP, keyframe, transition, lower third).</li>
+<li>We point to exact moments in the video when describing techniques.</li>
+<li>We practiced answering at least 10 judge questions out loud.</li>
+<li>We know what we would improve with more time.</li>
+</ul></div>
+</div>
+</section>
+
+<section class="section" id="practice"><h2>10. Practice Lab: Try the Editing Controls</h2><p class="sub">Move the controls and see how your editing choices change the sample project. These are pretend controls for practice, not live YouCut buttons.</p>
+<div class="card">
+<h3>Simulation A: Trim a clip</h3><p>Imagine you recorded a 20-second clip. The first and last few seconds are not useful. Drag the sliders to keep only the best part.</p>
+<div class="preview"><div><div class="scene">🏀</div><b>Sample clip: Basketball practice</b><br><small>20 seconds recorded</small></div></div>
+<div class="timeline"><b>Clip timeline</b><div class="track"><div class="selection" id="trimSelection" style="left:10%;width:75%"></div><div class="playhead"></div></div><div style="display:flex;justify-content:space-between;font-size:.85rem"><span>0 sec</span><span>20 sec</span></div></div>
+<div class="controls"><div><label for="trimStart">Keep from: <span id="startVal">2</span> sec</label><input id="trimStart" type="range" min="0" max="19" value="2"></div><div><label for="trimEnd">Keep until: <span id="endVal">17</span> sec</label><input id="trimEnd" type="range" min="1" max="20" value="17"></div></div>
+<div class="result" id="trimResult">You kept 15 seconds of video (from 2 to 17 seconds).</div>
+</div>
+
+<div class="card" style="margin-top:16px">
+<h3>Simulation B: Choose the right speed</h3><p>Try changing the speed of a 10-second clip. A speed below 1× is slower. A speed above 1× is faster.</p>
+<label for="speed">Playback speed: <span id="speedVal">1× (normal)</span></label><input id="speed" type="range" min=".25" max="2.5" step=".25" value="1">
+<div class="result" id="speedResult">At 1× speed, the clip stays 10 seconds long.</div>
+<p><b>Think about it:</b> Would slow motion help viewers understand a fast movement? Would speeding up a person's speech make it harder to understand? How does slow motion affect your two-minute limit?</p>
+</div>
+
+<div class="card" style="margin-top:16px">
+<h3>Simulation C: Balance the sound</h3><p>Music should support the video, not cover up the speaker.</p>
+<div class="controls"><div><label for="voice">Voice volume: <span id="voiceVal">100%</span></label><input id="voice" type="range" min="0" max="100" value="100"></div><div><label for="music">Music volume: <span id="musicVal">25%</span></label><input id="music" type="range" min="0" max="100" value="25"></div></div>
+<div class="result" id="audioResult">Good balance: the voice is much louder than the background music.</div>
+</div>
+
+<div class="card" style="margin-top:16px">
+<h3>Simulation D: Add a title</h3><p>Type a short title. A good title tells viewers what the video is about.</p>
+<label for="titleText">Your title</label><input id="titleText" type="text" maxlength="45" value="Ms. Rivera: Feeding Our Town">
+<label for="titleColor">Title color</label><select id="titleColor"><option value="#ffffff">White</option><option value="#ffd166">Gold</option><option value="#91c8ff">Light blue</option></select>
+<div class="preview" style="margin-top:12px"><div><div class="scene">🥫</div><small>FOOD PANTRY</small></div><div class="overlay" id="titlePreview">Ms. Rivera: Feeding Our Town</div></div>
+</div>
+</section>
+
+<section class="section" id="quiz"><h2>11. Check Yourself</h2><p class="sub">Choose the best answer for each question. Then check your score. Explanations appear after you check.</p>
+<div class="card" id="quizBox"></div></section>
+
+<section class="section" id="project"><h2>12. Final Project: FBLA Community Heroes Video</h2><p class="sub">Show that you can use the editing tools to tell a clear, compelling community story in two minutes or less.</p>
+<div class="card"><h3>Project challenge: Profile a community hero</h3><p>Create a video about a local person whose work or volunteer service benefits your community. Show what the person does each day, who benefits, why their work matters, and how their example can inspire others. Confirm Georgia submission deadlines with your adviser.</p>
+<h3>Pre-production</h3>
+<ul class="checklist" data-list="pre">
+<li>Choose your community hero and get their permission to film.</li>
+<li>Fill in the two-minute runtime planner.</li>
+<li>Choose 6–8 interview questions.</li>
+<li>Make a shot list with at least 3 different shot sizes and plenty of B-roll.</li>
+<li>Plan where your music will come from (original or licensed) and log it.</li>
+</ul>
+<h3>Production and editing</h3>
+<ul class="checklist" data-list="final">
+<li>Film the interview with clear sound and good framing.</li>
+<li>Film B-roll of the person doing their work.</li>
+<li>Put the clips in a clear order.</li>
+<li>Trim away parts that do not help your story.</li>
+<li>Add a lower third with the person's name and role.</li>
+<li>Include narration or interview audio. Keep the sound easy to hear.</li>
+<li>Use at least one advanced technique such as PIP, a keyframe zoom, or a carefully timed effect.</li>
+<li>Use transitions purposefully.</li>
+<li>Fade music in and out, and keep it below any speaking.</li>
+<li>Add end credits that identify creators and acknowledge outside media.</li>
+<li>Preview the entire video and fix mistakes.</li>
+<li>Confirm the video is 2:00 or shorter.</li>
+</ul>
+<h3>Submission</h3>
+<ul class="checklist" data-list="submit">
+<li>Export at 1080p and watch the exported file all the way through.</li>
+<li>Upload to YouTube as <b>Unlisted</b> (not Private), or to Google Drive shared with anyone who has the link.</li>
+<li>Open the link in a private/incognito window while signed out to confirm it plays.</li>
+<li>Give the link to your adviser to submit before the Georgia deadline.</li>
+<li>Save the final video file on the device you will present with.</li>
+</ul>
+<h3>Before you submit, ask yourself:</h3><p>Can a viewer understand my message? Can they hear the important sound? Did I use effects to help the story instead of distract from it?</p></div>
+</section>
+
+<section class="section" id="glossary"><h2>13. Index of Key Terms</h2><p class="sub">Search for a word to find its meaning. These definitions use student-friendly language.</p>
+<input id="glossarySearch" type="text" placeholder="Search a term, like trim or export..." aria-label="Search key terms">
+<div class="glossary" id="glossaryList" style="margin-top:14px">
+<div class="term"><b>Aspect ratio</b><p>The shape of the video frame, such as wide (16:9) or square (1:1).</p></div>
+<div class="term"><b>Audio</b><p>Sound in a video, such as voices, music, or sound effects.</p></div>
+<div class="term"><b>Auto captions</b><p>A tool that turns spoken words into text on the screen. Check it for mistakes.</p></div>
+<div class="term"><b>B-roll</b><p>Extra footage that supports the main story, such as showing a person at work while their interview audio plays.</p></div>
+<div class="term"><b>Call to action</b><p>A closing message that encourages viewers to do something helpful or take a next step.</p></div>
+<div class="term"><b>Chroma key</b><p>A tool that removes a chosen color, often green, to replace the background.</p></div>
+<div class="term"><b>Clip</b><p>A short piece of video or a single photo in your project.</p></div>
+<div class="term"><b>Close-up</b><p>A shot that shows a face or small detail filling the frame.</p></div>
+<div class="term"><b>Crop</b><p>Cutting off the edges of a picture to change what viewers see.</p></div>
+<div class="term"><b>Cut</b><p>An instant change from one clip to the next, with no effect.</p></div>
+<div class="term"><b>Dissolve</b><p>A transition where one clip slowly blends into the next.</p></div>
+<div class="term"><b>Ducking</b><p>Lowering music volume while someone is speaking, then raising it again.</p></div>
+<div class="term"><b>Export</b><p>Creating the finished video file so it can be watched or shared.</p></div>
+<div class="term"><b>Fade</b><p>A gradual change, such as sound slowly getting louder or quieter.</p></div>
+<div class="term"><b>Fade in</b><p>A gradual start where sound or a picture slowly becomes stronger or easier to see.</p></div>
+<div class="term"><b>Fade out</b><p>A gradual ending where sound or a picture slowly becomes quieter or less visible.</p></div>
+<div class="term"><b>Filter</b><p>A preset look that changes the colors or style of a video.</p></div>
+<div class="term"><b>Filter strength</b><p>How strongly a filter changes the look of a clip.</p></div>
+<div class="term"><b>Frame</b><p>One still image in a video. Many frames shown quickly create motion.</p></div>
+<div class="term"><b>FX / Special effect</b><p>A visual change used to create emphasis, mood, or a special look.</p></div>
+<div class="term"><b>Headroom</b><p>The space between the top of a person's head and the top of the frame. Keep it small.</p></div>
+<div class="term"><b>Keyframe</b><p>A point that tells an editing tool where an effect or movement should start or change.</p></div>
+<div class="term"><b>Lower third</b><p>A text label near the bottom of the screen that identifies a person or place.</p></div>
+<div class="term"><b>Medium shot</b><p>A shot that shows a person from about the waist up. Common for interviews.</p></div>
+<div class="term"><b>Merge</b><p>Joining clips or media together in one project.</p></div>
+<div class="term"><b>Music bed</b><p>Background music that plays underneath speech or other video sounds.</p></div>
+<div class="term"><b>Opacity</b><p>How see-through an image, video, or text layer is.</p></div>
+<div class="term"><b>Overlay</b><p>A picture, video, or text placed on top of another video.</p></div>
+<div class="term"><b>PIP (Picture-in-Picture)</b><p>A smaller video or photo shown on top of the main video.</p></div>
+<div class="term"><b>Playhead</b><p>The line on the timeline that marks the moment shown in the preview.</p></div>
+<div class="term"><b>Pre-judged</b><p>Scored by judges before the conference. Your FBLA video is pre-judged.</p></div>
+<div class="term"><b>Release form</b><p>A signed permission that lets you film someone and use the footage.</p></div>
+<div class="term"><b>Resolution</b><p>The amount of detail in a video, often described by numbers such as 1080p.</p></div>
+<div class="term"><b>Rule of thirds</b><p>Dividing the frame into a 3×3 grid and placing important things on the lines.</p></div>
+<div class="term"><b>Shot list</b><p>A planned list of every shot you need to film.</p></div>
+<div class="term"><b>Shot size</b><p>How much of the subject appears in the frame, such as a close-up or wide shot.</p></div>
+<div class="term"><b>Speed</b><p>How quickly or slowly a clip plays.</p></div>
+<div class="term"><b>Split</b><p>Cutting one clip into two separate parts at a chosen point.</p></div>
+<div class="term"><b>Storyboard</b><p>Simple drawings that show what each shot will look like, in order.</p></div>
+<div class="term"><b>Timeline</b><p>The editing area that shows clips and audio in the order they play.</p></div>
+<div class="term"><b>Transition</b><p>An effect that changes from one clip to the next.</p></div>
+<div class="term"><b>Trim</b><p>Removing time from the beginning or end of a clip.</p></div>
+<div class="term"><b>Unlisted</b><p>A YouTube setting: anyone with the link can watch, but the video does not appear in searches.</p></div>
+<div class="term"><b>Voice-over</b><p>A person's recorded voice added over video footage.</p></div>
+<div class="term"><b>Volume</b><p>How loud or quiet a sound is.</p></div>
+<div class="term"><b>Watermark</b><p>A logo or text placed over a video, often to show who made it.</p></div>
+<div class="term"><b>Wide shot</b><p>A shot that shows the whole person and the place around them.</p></div>
+</div>
+</section>
+
+<section class="section"><h2>14. Helpful Resources</h2><div class="card"><p>App layouts and features can change. If a button is in a different place, look for the tool name or a similar icon.</p><ul><li><a href="https://apps.apple.com/us/app/youcut-ai-video-editor/id1620499741" target="_blank" rel="noopener">YouCut on the Apple App Store</a></li><li><a href="https://play.google.com/store/apps/details?id=com.camerasideas.trimmer" target="_blank" rel="noopener">YouCut on Google Play</a></li><li><a href="https://www.youtube.com/@YouCutApp" target="_blank" rel="noopener">YouCut official tutorial channel</a></li><li><a href="https://georgiafbla.org/ce-topics/" target="_blank" rel="noopener">Georgia FBLA 2026–2027 competitive event topics</a></li><li><a href="https://www.fbla.org/middle-school/competitive-events/" target="_blank" rel="noopener">FBLA middle school competitive events and guidelines</a></li></ul><p><b>Media safety:</b> Use your own recordings or media you have permission to use. Follow your teacher's rules before recording classmates or sharing videos online.</p>
+<p class="noprint"><button class="danger small" type="button" id="resetAll">Erase all my saved checkmarks and notes</button></p></div></section>
+</main>
+<footer><b>YouCut Video Editing Lab</b><br>Learn the tools. Make thoughtful choices. Tell a story that matters.</footer>
+<script>
+/* ---------- storage (safe if blocked) ---------- */
+const PREFIX='ycl_';
+const store={get(k,d){try{const v=localStorage.getItem(PREFIX+k);return v===null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem(PREFIX+k,JSON.stringify(v))}catch(e){}}};
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+
+/* ---------- interactive checklists ---------- */
+document.querySelectorAll('ul.checklist').forEach(ul=>{
+ const key='cl_'+ul.dataset.list,saved=store.get(key,{}),items=[...ul.children];
+ const prog=document.createElement('div');prog.className='progress';prog.innerHTML='<div class="bar"><span></span></div><small></small>';ul.before(prog);
+ items.forEach((li,i)=>{
+  const html=li.innerHTML;li.innerHTML='';
+  const lab=document.createElement('label'),cb=document.createElement('input'),sp=document.createElement('span');
+  cb.type='checkbox';cb.checked=!!saved[i];sp.innerHTML=html;lab.append(cb,sp);li.append(lab);li.classList.toggle('done',cb.checked);
+  cb.addEventListener('change',()=>{saved[i]=cb.checked;li.classList.toggle('done',cb.checked);store.set(key,saved);upd()});
+ });
+ const btn=document.createElement('button');btn.type='button';btn.className='secondary small';btn.textContent='Uncheck all';
+ btn.onclick=()=>{if(!confirm('Uncheck every item in this list?'))return;items.forEach((li,i)=>{li.querySelector('input').checked=false;li.classList.remove('done');saved[i]=false});store.set(key,saved);upd()};
+ ul.after(btn);
+ function upd(){const n=items.filter(li=>li.querySelector('input').checked).length;prog.querySelector('span').style.width=(n/items.length*100)+'%';prog.querySelector('small').textContent=n+' of '+items.length+' done'+(n===items.length?' ✔':'')}
+ upd();
+});
+
+/* ---------- saved text fields ---------- */
+document.querySelectorAll('[data-save]').forEach(el=>{el.value=store.get('f_'+el.dataset.save,'');el.addEventListener('input',()=>store.set('f_'+el.dataset.save,el.value))});
+
+/* ---------- runtime planner ---------- */
+const planDefault=[["Hook: strong image, sound, or quote",8],["Introduce the hero (name and role)",12],["A day in their work",35],["Who benefits and how",30],["Why it matters + inspire viewers",20],["End credits",10]];
+let plan=store.get('plan',planDefault.map(r=>r.slice()));
+function renderPlan(){
+ const box=document.getElementById('planner');
+ box.innerHTML='<div class="planrow" style="font-weight:bold;font-size:.85rem;color:#667085"><span>Story part</span><span>Seconds</span></div>'+plan.map((r,i)=>`<div class="planrow"><input type="text" aria-label="Story part ${i+1}" data-i="${i}" data-f="0" value="${esc(r[0])}"><input type="number" aria-label="Seconds for part ${i+1}" min="0" max="120" data-i="${i}" data-f="1" value="${r[1]}"></div>`).join('');
+ box.querySelectorAll('input').forEach(inp=>inp.addEventListener('input',()=>{const i=+inp.dataset.i,f=+inp.dataset.f;plan[i][f]=f?Math.max(0,+inp.value||0):inp.value;store.set('plan',plan);updPlan()}));
+ updPlan();
+}
+function updPlan(){
+ const t=plan.reduce((a,r)=>a+(+r[1]||0),0),m=document.getElementById('planMeter'),res=document.getElementById('planResult'),mm=Math.floor(t/60)+':'+String(t%60).padStart(2,'0');
+ m.style.width=Math.min(100,t/120*100)+'%';
+ if(t>120){m.style.background='#b42318';res.className='result bad';res.textContent=`Total: ${mm}. That is ${t-120} seconds over the two-minute limit. Cut or shorten a part.`}
+ else if(t>=110){m.style.background='#16794b';res.className='result';res.textContent=`Total: ${mm}. Good fit. You have ${120-t} seconds of safety room.`}
+ else{m.style.background='#f2b632';res.className='result warn';res.textContent=`Total: ${mm}. You still have ${120-t} seconds to use, or keep it short and tight.`}
+}
+document.getElementById('planReset').onclick=()=>{if(!confirm('Reset the planner to the suggested times?'))return;plan=planDefault.map(r=>r.slice());store.set('plan',plan);renderPlan()};
+renderPlan();
+
+/* ---------- generic row tables ---------- */
+function rowTable(tableId,key,cols,blank,onChange){
+ let rows=store.get(key,[]);const tb=document.querySelector('#'+tableId+' tbody');
+ function save(){store.set(key,rows);onChange&&onChange(rows)}
+ function render(){
+  tb.innerHTML='';
+  rows.forEach((r,i)=>{
+   const tr=document.createElement('tr');
+   tr.innerHTML=cols.map(c=>{
+    if(c.type==='num')return `<td class="c"><b>${i+1}</b></td>`;
+    if(c.type==='select')return `<td><select aria-label="${c.label}" data-k="${c.k}">${c.opts.map(o=>`<option${r[c.k]===o?' selected':''}>${o}</option>`).join('')}</select></td>`;
+    if(c.type==='check')return `<td class="c"><input type="checkbox" aria-label="${c.label}" data-k="${c.k}" style="width:20px;height:20px;accent-color:#16794b"${r[c.k]?' checked':''}></td>`;
+    return `<td><input type="text" aria-label="${c.label}" data-k="${c.k}" value="${esc(r[c.k]||'')}" placeholder="${c.ph||''}"></td>`;
+   }).join('')+`<td class="c"><button type="button" class="danger small" aria-label="Delete row ${i+1}">✕</button></td>`;
+   tr.querySelectorAll('[data-k]').forEach(el=>el.addEventListener(el.type==='checkbox'||el.tagName==='SELECT'?'change':'input',()=>{r[el.dataset.k]=el.type==='checkbox'?el.checked:el.value;save()}));
+   tr.querySelector('button').onclick=()=>{rows.splice(i,1);save();render()};
+   tb.append(tr);
+  });
+  onChange&&onChange(rows);
+ }
+ render();
+ return {add(){rows.push(Object.assign({},blank));save();render();const last=tb.lastElementChild;const f=last&&last.querySelector('input[type=text]');if(f)f.focus()},rows:()=>rows};
+}
+const shots=rowTable('shotTable','shots',[
+ {type:'num'},{type:'select',k:'size',label:'Shot type',opts:['Wide','Medium','Close-up','Extreme close-up','Over-the-shoulder','B-roll','Photo / graphic']},
+ {k:'see',label:'What we see',ph:'Ms. Rivera stocking shelves'},{k:'audio',label:'Audio or notes',ph:'Natural sound'},{type:'check',k:'got',label:'Got it'}
+],{size:'Medium',see:'',audio:'',got:false},rows=>{const g=rows.filter(r=>r.got).length,sizes=new Set(rows.map(r=>r.size)).size;document.getElementById('shotCount').textContent=rows.length?`${g} of ${rows.length} shots filmed • ${sizes} shot type${sizes===1?'':'s'}`:'No shots yet. Add your first shot.'});
+document.getElementById('addShot').onclick=()=>shots.add();
+const srcs=rowTable('srcTable','sources',[
+ {k:'item',label:'Item',ph:'Background song title'},{type:'select',k:'type',label:'Type',opts:['Music','Photo','Video footage','Sound effect','Font','Graphic']},
+ {k:'by',label:'Creator or source',ph:'Composer / website / person'},{k:'perm',label:'Permission or license',ph:'License name or "permission given"'}
+],{item:'',type:'Music',by:'',perm:''});
+document.getElementById('addSrc').onclick=()=>srcs.add();
+document.getElementById('buildCredits').onclick=()=>{
+ const team=document.getElementById('crTeam').value.trim(),hero=document.getElementById('crHero').value.trim(),lines=[];
+ if(hero)lines.push('Featuring: '+hero);if(team)lines.push('Produced, filmed, and edited by: '+team);
+ const groups={};srcs.rows().filter(r=>r.item.trim()).forEach(r=>{(groups[r.type]=groups[r.type]||[]).push(r.item.trim()+(r.by.trim()?' by '+r.by.trim():'')+(r.perm.trim()?' ('+r.perm.trim()+')':''))});
+ Object.keys(groups).forEach(t=>{lines.push(t+':');groups[t].forEach(s=>lines.push('  '+s))});
+ lines.push('Edited with YouCut');
+ document.getElementById('creditsOut').value=lines.join('\n');
+};
+document.getElementById('copyCredits').onclick=()=>{const t=document.getElementById('creditsOut');t.select();try{navigator.clipboard.writeText(t.value)}catch(e){try{document.execCommand('copy')}catch(e2){}}};
+
+/* ---------- self-score ---------- */
+const scoreItems=[
+ ['topic','Addresses the topic','Shows the person\'s daily work, community benefit, and why it matters.'],
+ ['story','Story and flow','Clear beginning, middle, and end; logical order.'],
+ ['design','Concept and design','Color, text, sound, and style fit the story and stay consistent.'],
+ ['shots','Shot variety and B-roll','Different shot sizes; footage shows the work, not just talking.'],
+ ['sound','Sound quality','Voices are clear; music is balanced and fades smoothly.'],
+ ['edits','Smooth, professional edits','Clean cuts and purposeful transitions and effects.'],
+ ['text','Text and captions','Readable, well placed, and error-free.'],
+ ['credit','Originality and credits','Original footage; outside content documented and credited.'],
+ ['length','Time limit','2:00 or shorter, including credits.']
+];
+const levels=['Not started','Below expectations','Meets expectations','Exceeds expectations'];
+const scores=store.get('selfscore',{});
+const ss=document.getElementById('selfScore');
+ss.innerHTML=scoreItems.map(([k,t,d])=>`<div class="score-row"><div><b>${t}</b><p>${d}</p></div><select data-sk="${k}" aria-label="${t}">${levels.map((l,i)=>`<option value="${i}"${(scores[k]??0)==i?' selected':''}>${l}</option>`).join('')}</select></div>`).join('');
+function updScore(){
+ const weak=scoreItems.filter(([k])=>(+(scores[k]??0))<2).map(i=>i[1]),r=document.getElementById('selfResult');
+ if(!weak.length){r.className='result';r.textContent='Every area meets or exceeds expectations. Get feedback from someone who has never seen your video.'}
+ else{r.className='result warn';r.innerHTML='<b>Work on next:</b> '+weak.map(esc).join(' • ')}
+}
+ss.querySelectorAll('select').forEach(s=>s.addEventListener('change',()=>{scores[s.dataset.sk]=+s.value;store.set('selfscore',scores);updScore()}));
+updScore();
+
+/* ---------- presentation timer ---------- */
+const phases=[{n:'Set-up',s:180,m:'Set up silently. Do not talk to the judges yet.'},{n:'Presentation',s:420,m:'Present! Play your video and cover the four required parts.'},{n:'Questions & Answers',s:180,m:'Answer the judges\' questions.'}];
+let pi=0,left=phases[0].s,tick=null;
+const fmt=s=>Math.floor(s/60)+':'+String(s%60).padStart(2,'0');
+function drawTimer(){
+ const box=document.getElementById('timerBox');
+ document.getElementById('phaseName').textContent=phases[pi].n;document.getElementById('clock').textContent=fmt(left);
+ document.querySelectorAll('#phaseTags span').forEach((s,i)=>s.classList.toggle('on',i===pi));
+ box.classList.toggle('warn',pi===1&&left<=60&&left>0);box.classList.toggle('over',left===0);
+ let msg=phases[pi].m;if(pi===1&&left<=60&&left>0)msg='One-minute warning! Start your conclusion.';if(left===0)msg=pi<2?'Time! '+phases[pi].n+' is over.':'Time! The event is finished.';
+ document.getElementById('timerMsg').textContent=msg;document.getElementById('tStart').textContent=tick?'Pause':'Start';
+}
+function stopT(){clearInterval(tick);tick=null}
+function goPhase(i){pi=i;left=phases[i].s;drawTimer()}
+document.getElementById('tStart').onclick=()=>{
+ if(tick){stopT();drawTimer();return}
+ if(left===0){if(pi<2)goPhase(pi+1);else return}
+ tick=setInterval(()=>{left--;if(left<=0){left=0;if(document.getElementById('tAuto').checked&&pi<2){drawTimer();setTimeout(()=>{if(tick){goPhase(pi+1)}},1200)}else{stopT()}}drawTimer()},1000);drawTimer();
+};
+document.getElementById('tNext').onclick=()=>{goPhase((pi+1)%3)};
+document.getElementById('tReset').onclick=()=>{stopT();goPhase(0)};
+drawTimer();
+
+/* ---------- judge questions ---------- */
+const judgeQs=["Why did you choose this person for your video?","What was your biggest challenge while filming, and how did you solve it?","Show us one editing technique you are proud of. Why did you use it there?","How did you keep the video under two minutes? What did you cut?","How did you make sure the interview audio was clear?","What equipment did you use, and why?","How did you plan your shots before filming?","If you had one more week, what would you change?","How did you make sure your content was original or properly credited?","How did your team divide the work?","What do you hope viewers do after watching your video?","Why did you choose that music and that color look?","How did you get permission to film?","What did you learn about your community from this project?","Why did you choose YouCut instead of another editor?","What does B-roll add to your video? Give an example."];
+let lastQ=-1;
+document.getElementById('qNext').onclick=()=>{let i;do{i=Math.floor(Math.random()*judgeQs.length)}while(i===lastQ&&judgeQs.length>1);lastQ=i;document.getElementById('qCard').textContent=judgeQs[i]};
+
+/* ---------- practice simulations ---------- */
+const start=document.getElementById('trimStart'),end=document.getElementById('trimEnd');
+function updateTrim(){
+ let s=+start.value,e=+end.value;
+ if(s>=e){if(document.activeElement===start){s=e-1;start.value=s}else{e=s+1;end.value=e}}
+ document.getElementById('startVal').textContent=s;document.getElementById('endVal').textContent=e;
+ const sel=document.getElementById('trimSelection');sel.style.left=(s/20*100)+'%';sel.style.width=((e-s)/20*100)+'%';
+ document.getElementById('trimResult').textContent=`You kept ${e-s} seconds of video (from ${s} to ${e} seconds).`;
+}
+start.addEventListener('input',updateTrim);end.addEventListener('input',updateTrim);
+const speed=document.getElementById('speed');
+speed.addEventListener('input',()=>{let v=+speed.value;document.getElementById('speedVal').textContent=v+'×'+(v===1?' (normal)':v<1?' (slower)':' (faster)');document.getElementById('speedResult').textContent=`A 10-second clip will play for about ${(10/v).toFixed(1)} seconds at ${v}× speed.`});
+['voice','music'].forEach(id=>document.getElementById(id).addEventListener('input',()=>{
+ let v=+document.getElementById('voice').value,m=+document.getElementById('music').value;
+ document.getElementById('voiceVal').textContent=v+'%';document.getElementById('musicVal').textContent=m+'%';
+ let msg=m===0?'The music is muted.':m>v?'The music may cover the voice. Lower it so the speaker can be heard.':m>55?'The music may be too loud for narration. Try lowering it.':m<=35&&v>=65?'Good balance: the voice is much louder than the background music.':'Listen carefully and make sure the voice is easy to hear.';
+ document.getElementById('audioResult').textContent=msg;
+}));
+function updateTitle(){let t=document.getElementById('titleText').value.trim();document.getElementById('titlePreview').textContent=t||'Your video title';document.getElementById('titlePreview').style.color=document.getElementById('titleColor').value}
+document.getElementById('titleText').addEventListener('input',updateTitle);document.getElementById('titleColor').addEventListener('change',updateTitle);
+
+/* ---------- quiz ---------- */
+const quiz=[
+ ['Which tool removes extra time from the beginning or end of a clip?',['Filter','Trim','Export'],1,'Trim shortens a clip from its start or end. Split cuts it in the middle.'],
+ ['What does the timeline show?',['The order and length of your clips','Your phone battery','Your internet speed'],0,'The timeline shows every clip, layer, and sound in the order they play.'],
+ ['Your music is louder than your narration. What should you do?',['Add another filter','Make the music louder','Lower the music volume'],2,'Voices come first. Lower the music, especially while someone is speaking (ducking).'],
+ ['What should you do before exporting?',['Preview the full video and check it','Delete every clip','Add as many effects as possible'],0,'Watch the whole video and fix spelling, sound, and timing problems before exporting.'],
+ ['What is a transition?',['A video file name','The way one clip changes to the next','A type of microphone'],1,'Transitions such as cuts, fades, and dissolves connect one clip to the next.'],
+ ['What is the maximum length of your FBLA video?',['One minute','Two minutes','Five minutes'],1,'The video may not be longer than two minutes, and that includes the credits.'],
+ ['You upload your video to YouTube for the judges. Which setting should you choose?',['Private','Unlisted','Draft'],1,'Unlisted lets anyone with the link watch. Private would block the judges, and the video would score zero.'],
+ ['Which of these is NOT allowed in your FBLA video?',['B-roll footage','A QR code','End credits'],1,'QR codes are not allowed in the project.'],
+ ['What is B-roll?',['Extra footage that supports the story, like the person at work','A second copy of your video','The bloopers at the end'],0,'B-roll plays over the interview to show what the person is describing.'],
+ ['There is no internet at the presentation. How should you show your video?',['Play the downloaded file from your device','Use the YouTube link','Ask the judges for Wi-Fi'],0,'Download the video to your device ahead of time and test it with Wi-Fi turned off.']
+];
+const qb=document.getElementById('quizBox');
+qb.innerHTML=quiz.map((q,i)=>`<div class="quizq" id="qq${i}"><p>${i+1}. ${q[0]}</p>${q[1].map((o,j)=>`<label><input type="radio" name="q${i}" value="${j}"> ${o}</label>`).join('')}<div class="explain">${q[3]}</div></div>`).join('')+'<button type="button" id="gradeBtn">Check my answers</button> <button class="secondary" type="button" id="resetQuizBtn">Try again</button><div id="quizResult" aria-live="polite"></div>';
+document.getElementById('gradeBtn').onclick=()=>{
+ let score=0;quiz.forEach((q,i)=>{const c=document.querySelector(`input[name="q${i}"]:checked`),el=document.getElementById('qq'+i),ok=c&&+c.value===q[2];el.classList.toggle('right',!!ok);el.classList.toggle('wrong',!ok);if(ok)score++});
+ const msg=score===quiz.length?'Excellent work! You understand the basics and the event rules.':score>=7?'Good effort! Read the explanations for the questions you missed.':'Keep practicing. Review the core tools and event rules, then try again.';
+ document.getElementById('quizResult').innerHTML=`<div class="result"><b>Your score: ${score} out of ${quiz.length}.</b><br>${msg}</div>`;
+};
+document.getElementById('resetQuizBtn').onclick=()=>{qb.querySelectorAll('input[type=radio]').forEach(x=>x.checked=false);qb.querySelectorAll('.quizq').forEach(x=>x.classList.remove('right','wrong'));document.getElementById('quizResult').innerHTML=''};
+
+/* ---------- glossary search ---------- */
+document.getElementById('glossarySearch').addEventListener('input',e=>{let q=e.target.value.toLowerCase();document.querySelectorAll('#glossaryList .term').forEach(el=>{el.style.display=el.textContent.toLowerCase().includes(q)?'':'none'})});
+
+/* ---------- erase all ---------- */
+document.getElementById('resetAll').onclick=()=>{if(!confirm('Erase all saved checkmarks, plans, shot lists, sources, and notes on this device? This cannot be undone.'))return;try{Object.keys(localStorage).filter(k=>k.startsWith(PREFIX)).forEach(k=>localStorage.removeItem(k))}catch(e){}location.reload()};
+</script>
+</body>
+</html>
