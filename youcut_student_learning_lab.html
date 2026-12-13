@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>YouCut Video Editing Lab | Student Guide</title>
+<style>
+:root{--navy:#13294b;--blue:#2459a6;--gold:#f2b632;--ink:#1d2939;--muted:#667085;--bg:#f4f7fb;--card:#fff;--line:#dce4ef;--green:#16794b}
+*{box-sizing:border-box}body{margin:0;font-family:Arial,Helvetica,sans-serif;background:var(--bg);color:var(--ink);line-height:1.55}
+header{background:linear-gradient(120deg,#13294b,#2459a6);color:#fff;padding:28px 20px}
+.hero{max-width:1120px;margin:auto}.eyebrow{text-transform:uppercase;letter-spacing:1.5px;font-size:.75rem;color:#ffe09a;font-weight:bold}
+h1{font-size:clamp(2rem,5vw,3.3rem);line-height:1.08;margin:8px 0}.hero p{max-width:720px;color:#e5edfb;font-size:1.08rem}
+nav{background:#fff;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5;overflow-x:auto}
+.navinner{max-width:1120px;margin:auto;display:flex;gap:6px;padding:8px 12px;white-space:nowrap}
+nav a{color:var(--navy);text-decoration:none;padding:9px 12px;border-radius:8px;font-size:.9rem;font-weight:bold}nav a:hover{background:#edf3ff}
+main{max-width:1120px;margin:24px auto;padding:0 16px}.intro{background:#fff7e5;border-left:5px solid var(--gold);padding:14px 18px;border-radius:10px;margin-bottom:22px}
+.section{margin:34px 0;scroll-margin-top:76px}.section h2{color:var(--navy);font-size:1.7rem;margin-bottom:6px}.sub{color:var(--muted);margin-top:0}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(245px,1fr));gap:16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;box-shadow:0 3px 12px #18345b0a}
+.card h3{margin:0 0 7px;color:var(--navy)}.tag{display:inline-block;background:#eaf1ff;color:#214f91;border-radius:99px;padding:3px 9px;font-size:.75rem;font-weight:bold;margin-bottom:8px}
+.step{display:flex;gap:12px;margin:14px 0}.num{flex:0 0 30px;height:30px;border-radius:50%;background:var(--gold);display:grid;place-items:center;font-weight:bold;color:#172b4d}
+button,select,input{font:inherit}button{background:var(--blue);color:white;border:0;padding:10px 14px;border-radius:9px;font-weight:bold;cursor:pointer}button:hover{filter:brightness(1.08)}button.secondary{background:#eaf1ff;color:#214f91}button.gold{background:var(--gold);color:#172b4d}
+label{font-weight:bold;font-size:.92rem;display:block;margin:10px 0 4px}input[type=range]{width:100%;accent-color:var(--blue)}input[type=text],select{width:100%;padding:10px;border:1px solid #bac8d9;border-radius:8px;background:#fff}
+.preview{background:#101827;color:white;border-radius:12px;min-height:180px;display:grid;place-items:center;text-align:center;padding:18px;position:relative;overflow:hidden}
+.preview .scene{font-size:3.3rem}.preview small{color:#d6e0f0}.overlay{position:absolute;bottom:15px;left:8px;right:8px;font-size:1.1rem;font-weight:bold;text-shadow:0 2px 4px #000}
+.timeline{background:#17243a;padding:14px;border-radius:12px;color:#fff;margin-top:12px}.track{height:34px;border-radius:7px;background:repeating-linear-gradient(90deg,#6e8db7 0 42px,#91aed5 42px 45px);position:relative;margin:10px 0;overflow:hidden}
+.selection{position:absolute;top:0;bottom:0;background:#f2b632aa;border-left:4px solid #ffd66b;border-right:4px solid #ffd66b}
+.playhead{position:absolute;top:-3px;bottom:-3px;width:3px;background:#ff655f;left:50%}
+.controls{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px;margin-top:14px}
+.result{padding:10px 12px;background:#eef8f2;border-radius:8px;color:#155d3c;margin-top:10px}
+.quizq{border-top:1px solid var(--line);padding:12px 0}.quizq p{font-weight:bold;margin:0 0 8px}.quizq label{font-weight:normal;display:inline-flex;align-items:center;gap:7px;margin:5px 12px 5px 0}
+.glossary{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px}.term{background:#fff;border:1px solid var(--line);border-radius:10px;padding:12px}.term b{color:var(--navy)}.term p{margin:4px 0 0;color:#475467;font-size:.92rem}
+footer{background:var(--navy);color:#e5edfb;padding:25px 18px;text-align:center;margin-top:45px}a{color:#2459a6}
+@media(max-width:600px){main{padding:0 12px}.card{padding:15px}.hero{padding:0 4px}.preview{min-height:155px}}
+</style>
+</head>
+<body>
+<header><div class="hero"><div class="eyebrow">Student learning lab • Grade 8</div><h1>Make a Video.<br>Tell a Story.</h1><p>Learn the basics of YouCut, practice editing choices, and build a video that people will want to watch. No experience needed.</p></div></header>
+<nav><div class="navinner">
+<a href="#start">Start Here</a><a href="#workflow">Your First Edit</a><a href="#tools">Core Tools</a><a href="#advanced">Advanced Editing</a><a href="#fbla">FBLA Score Guide</a><a href="#practice">Practice Lab</a><a href="#quiz">Check Yourself</a><a href="#project">Final Project</a><a href="#glossary">Key Terms</a>
+</div></nav>
+<main>
+<div class="intro"><b>Important:</b> This website is a learning guide, not the YouCut app. The practice activities are simulations. Button names and tool locations can look a little different on iPhone and Android, or after an app update.</div>
+
+<section class="section" id="start"><h2>1. Start Here: What is YouCut?</h2><p class="sub">YouCut is a video-editing app. It helps you turn video clips and photos into one finished video.</p>
+<div class="grid">
+<div class="card"><span class="tag">Before editing</span><h3>Gather your media</h3><p>Choose video clips, photos, and audio that you are allowed to use. Put them in a sensible order before you begin.</p></div>
+<div class="card"><span class="tag">While editing</span><h3>Build your story</h3><p>Remove parts you do not need, arrange clips, add words or music, and make the video easy to follow.</p></div>
+<div class="card"><span class="tag">When finished</span><h3>Export your video</h3><p>Export means creating the final video file so you can watch or share it outside the editor.</p></div>
+</div>
+<div class="card" style="margin-top:16px"><h3>What does a video editor do?</h3><p>Think of a video as a story made from small pieces. YouCut lets you choose which pieces people see, how they connect, and what they hear.</p><div class="preview"><div><div class="scene">🎬 ✂️ 🎵</div><b>Clips + editing choices = finished video</b><br><small>Plan • Edit • Review • Export</small></div></div></div>
+</section>
+
+<section class="section" id="workflow"><h2>2. Your First Edit: Step by Step</h2><p class="sub">Use this order for a simple school video.</p>
+<div class="card">
+<div class="step"><div class="num">1</div><div><b>Open YouCut and start a project.</b><br>Tap the option to create a new project. Allow access to the photos or videos you want to use.</div></div>
+<div class="step"><div class="num">2</div><div><b>Select your clips.</b><br>Choose the video clips and photos for your story. Tap the checkmark or next button to add them.</div></div>
+<div class="step"><div class="num">3</div><div><b>Put clips in order.</b><br>Look at the timeline. This is where your clips are arranged from beginning to end. Press and hold a clip to move it if your version allows it.</div></div>
+<div class="step"><div class="num">4</div><div><b>Trim and split.</b><br>Trim removes extra time from the beginning or end. Split cuts one clip into separate pieces.</div></div>
+<div class="step"><div class="num">5</div><div><b>Add finishing touches.</b><br>Add a title, music, or a transition only when it helps the story.</div></div>
+<div class="step"><div class="num">6</div><div><b>Preview, then export.</b><br>Watch the whole video. Check spelling, sound, clip order, and timing. Then choose Save or Export.</div></div>
+</div></section>
+
+<section class="section" id="tools"><h2>3. Core YouCut Tools</h2><p class="sub">Learn what each tool does and when to use it.</p>
+<div class="grid">
+<div class="card"><h3>✂️ Trim</h3><p>Shortens a clip by removing time from its start or end.</p><b>Example:</b> Remove the few seconds when the camera was pointed at the floor.</div>
+<div class="card"><h3>🔪 Split</h3><p>Cuts one clip into two or more pieces at a chosen point.</p><b>Example:</b> Separate the part where you explain a project from the part where you show it.</div>
+<div class="card"><h3>🔗 Merge / Join</h3><p>Places clips together in one video project.</p><b>Example:</b> Join an introduction, demonstration, and conclusion.</div>
+<div class="card"><h3>🎵 Music & Audio</h3><p>Adds music or sound. You can usually adjust volume and fade sound in or out.</p><b>Tip:</b> Keep music quiet enough that people can hear the speaker.</div>
+<div class="card"><h3>🔤 Text</h3><p>Adds titles, labels, or captions on the screen.</p><b>Example:</b> Show the name of a science experiment while it is happening.</div>
+<div class="card"><h3>✨ Filters & Adjust</h3><p>Changes the look of a video, such as its color, brightness, or style.</p><b>Tip:</b> Choose a look that makes the video clear. Do not overdo it.</div>
+<div class="card"><h3>↔️ Transitions</h3><p>Changes how one clip moves into the next.</p><b>Example:</b> Use a simple fade between two scenes. Too many transitions can distract viewers.</div>
+<div class="card"><h3>⏩ Speed</h3><p>Makes a clip play faster or slower.</p><b>Example:</b> Speed up a long setup process or slow down a quick movement.</div>
+<div class="card"><h3>📐 Crop & Ratio</h3><p>Changes which part of the picture is visible or the shape of the video frame.</p><b>Example:</b> A wide 16:9 frame works well for many landscape videos.</div>
+<div class="card"><h3>🖼️ PIP / Overlay</h3><p>Places another video or picture on top of the main video.</p><b>Example:</b> Show a small picture of a diagram while you explain it.</div>
+<div class="card"><h3>💬 Auto Captions</h3><p>Uses speech recognition to turn spoken words into on-screen text. Always check the words for mistakes.</p><b>Tip:</b> Names and technical words may need correction.</div>
+<div class="card"><h3>📤 Export</h3><p>Creates the final video file. Choose a suitable size and quality for the assignment.</p><b>Tip:</b> Watch the exported file before turning it in.</div>
+</div>
+</section>
+
+
+<section class="section" id="advanced"><h2>4. Advanced Editing: Step-by-Step Tutorials</h2>
+<p class="sub">These techniques can make a video look more polished. YouCut's buttons may move or have different names after an update. Look for the tool name or a similar icon.</p>
+<div class="intro"><b>Editor rule:</b> Every effect must have a reason. Use it to help the audience understand, notice, or feel something. If it only makes the video look busy, remove it.</div>
+
+<div class="card">
+<span class="tag">Tutorial 1 • Picture-in-Picture (PIP)</span><h3>Put a second video or photo on top of the main video</h3>
+<p><b>Best for:</b> Showing a close-up, map, photograph, diagram, or behind-the-scenes view while the main video continues.</p>
+<ol>
+<li>Open your project and place your main video on the timeline.</li>
+<li>Move the playhead to the part where the extra image or video should appear.</li>
+<li>Find <b>PIP</b>, <b>Overlay</b>, or a similar option in the editing toolbar.</li>
+<li>Choose a photo or video from your device and add it.</li>
+<li>On the preview screen, use two fingers to resize it. Drag it to a corner or another place where it does not cover important action.</li>
+<li>Use the overlay's timeline bar to shorten or lengthen how long it appears. Drag its ends if your version allows it.</li>
+<li>Tap the overlay and look for options such as border, mask, animation, or opacity. Use only what improves the shot.</li>
+<li>Play the section. Make sure viewers can still see the main video and read or understand the overlay.</li>
+</ol>
+<div class="preview"><div class="scene">🎤</div><div class="overlay" style="text-align:right"><span style="display:inline-block;background:#2459a6;border:2px solid white;border-radius:8px;padding:8px;font-size:.85rem">📷 PIP: Person at work</span></div></div>
+<p><b>FBLA-quality example:</b> While the main video shows a community volunteer speaking, add a small PIP photo of the volunteer helping at a community event. The picture proves and supports the story.</p>
+<p><b>Avoid:</b> Making the PIP so large that it hides the main action, using unrelated images, or leaving it on screen longer than needed.</p>
+</div>
+
+<div class="card" style="margin-top:14px">
+<span class="tag">Tutorial 2 • Filters and image adjustment</span><h3>Create a consistent look</h3>
+<p><b>Best for:</b> Making clips recorded in different places or lighting look like they belong in the same video.</p>
+<ol>
+<li>Tap a clip on the timeline so its editing tools appear.</li>
+<li>Choose <b>Filter</b> to preview preset looks. Swipe through choices and compare them.</li>
+<li>Pick a filter that matches the feeling of the story. A warm look may feel welcoming; a cooler look may feel calm or serious.</li>
+<li>If a strength slider appears, lower the strength if the effect looks too strong.</li>
+<li>For more control, open <b>Adjust</b> and make small changes to brightness, contrast, saturation, or similar settings.</li>
+<li>Repeat carefully on other clips. Try to keep skin tones and colors looking natural and consistent.</li>
+<li>Preview clips back-to-back. If one clip suddenly looks much brighter or more colorful, adjust it.</li>
+</ol>
+<div class="grid"><div class="preview"><div><div class="scene">🌤️</div><b>Natural color</b><br><small>Clear and realistic</small></div></div><div class="preview"><div><div class="scene">🌅</div><b>Warm color</b><br><small>Golden, welcoming mood</small></div></div></div>
+<p><b>FBLA-quality example:</b> Use one gentle color style throughout an interview and its supporting footage. The audience should notice the person and story—not a distracting filter.</p>
+<p><b>Avoid:</b> A different dramatic filter on every clip, over-saturated colors, or filters that make faces look unnatural.</p>
+</div>
+
+<div class="card" style="margin-top:14px">
+<span class="tag">Tutorial 3 • Music fade in and fade out</span><h3>Make music enter and leave smoothly</h3>
+<p><b>Best for:</b> A polished opening and ending, and smooth background music under narration.</p>
+<ol>
+<li>Tap <b>Audio</b> or <b>Music</b>, then choose a track you are allowed to use.</li>
+<li>Add the track. It should appear as an audio strip on the timeline below the video.</li>
+<li>Tap the audio strip to open its controls.</li>
+<li>Find <b>Fade</b>, <b>Fade in</b>, or <b>Fade out</b>. Some versions show separate sliders; others may show fade handles or duration controls.</li>
+<li>Set a short fade-in so the music grows from quiet to its normal level instead of starting suddenly.</li>
+<li>Set a fade-out near the end so the music becomes quiet before the video ends.</li>
+<li>Lower the music volume under speech. Play the loudest speaking section and listen on the device speaker or headphones.</li>
+<li>Check the ending. The music should finish smoothly and should not cut off in the middle of a beat or word.</li>
+</ol>
+<div class="timeline"><b>Example audio shape</b><div style="height:54px;display:flex;align-items:end;gap:3px;padding:0 4px"><div style="height:10%;flex:1;background:#8db6eb"></div><div style="height:25%;flex:1;background:#8db6eb"></div><div style="height:55%;flex:1;background:#8db6eb"></div><div style="height:70%;flex:1;background:#8db6eb"></div><div style="height:70%;flex:1;background:#8db6eb"></div><div style="height:70%;flex:1;background:#8db6eb"></div><div style="height:45%;flex:1;background:#8db6eb"></div><div style="height:20%;flex:1;background:#8db6eb"></div><div style="height:5%;flex:1;background:#8db6eb"></div></div><small>Quiet → louder → steady → quieter</small></div>
+<p><b>FBLA-quality example:</b> Start soft instrumental music under the opening title, lower it while the person speaks, then bring it up slightly during a montage and fade it out at the end.</p>
+<p><b>Avoid:</b> Music louder than speech, sudden starts or stops, songs with lyrics that compete with the speaker, or music you do not have permission to use.</p>
+</div>
+
+<div class="card" style="margin-top:14px">
+<span class="tag">Tutorial 4 • Special effects (FX)</span><h3>Add effects with a purpose</h3>
+<p><b>Best for:</b> Highlighting a moment, creating a mood, or helping viewers focus on an important detail.</p>
+<ol>
+<li>Tap the clip where the effect should happen.</li>
+<li>Look for <b>Effects</b>, <b>FX</b>, or a similar tool. Depending on the version, effects may be applied to a clip or placed as an overlay.</li>
+<li>Preview the effect before applying it. Ask: Does it fit the story and make this moment clearer?</li>
+<li>Apply it, then use the timeline or duration controls to limit it to the exact moment you want.</li>
+<li>If there is an intensity slider, start low. Increase only if the effect is hard to notice and genuinely needs more strength.</li>
+<li>Play the clip before and after the effect. The change should feel intentional, not random.</li>
+<li>Remove any effect that makes the footage hard to see, distracts from the subject, or looks out of place.</li>
+</ol>
+<p><b>Effects worth learning:</b> a subtle glow or highlight for emphasis; a blur to hide private information; a slow-motion moment to show an important action; a carefully placed zoom to focus attention; and a clean title animation for an opening.</p>
+<p><b>FBLA-quality example:</b> Briefly slow down a meaningful action or use a restrained zoom to highlight a detail that supports the person's community impact. Do not stack several effects on the same shot just to show off.</p>
+</div>
+
+<div class="card" style="margin-top:14px">
+<span class="tag">Tutorial 5 • Transitions</span><h3>Connect clips so the story flows</h3>
+<ol>
+<li>Place two clips next to each other on the main timeline.</li>
+<li>Tap the small transition box or icon between the clips, if your version shows one.</li>
+<li>Preview a simple transition such as fade, dissolve, or wipe.</li>
+<li>Adjust its duration if a duration control is available. Keep it short enough that the story does not feel slow.</li>
+<li>Use the same transition style for similar scene changes. Use a different one only when there is a clear reason.</li>
+<li>Watch the cut with the sound on. Check that the picture and audio both feel smooth.</li>
+</ol>
+<p><b>FBLA-quality example:</b> Use a simple dissolve to move from an interview to older photos, then a clean cut to return to the present. The transition helps viewers understand the time change.</p>
+<p><b>Avoid:</b> A different flashy transition between every clip. Smooth editing is more impressive than a pile of effects.</p>
+</div>
+
+<div class="card" style="margin-top:14px">
+<span class="tag">Tutorial 6 • Text, titles, and captions</span><h3>Make important information easy to read</h3>
+<ol>
+<li>Move the playhead to where the words should appear.</li>
+<li>Tap <b>Text</b> and type a short title, name, location, or key fact.</li>
+<li>Choose a clear font. Use a size large enough to read on a phone.</li>
+<li>Use strong contrast between the letters and the background. Add a shadow or simple text background if needed.</li>
+<li>Place the text away from faces and important action.</li>
+<li>Adjust the text layer's timeline length so it stays on screen long enough to read.</li>
+<li>Check spelling, names, dates, and captions. Correct automatic caption mistakes.</li>
+</ol>
+<p><b>FBLA-quality example:</b> When introducing the person, show their name and role. When showing community work, use a short label to explain what viewers are seeing.</p>
+</div>
+
+<div class="card" style="margin-top:14px">
+<span class="tag">Tutorial 7 • Speed and slow motion</span><h3>Change the pace of a moment</h3>
+<ol>
+<li>Tap the clip you want to change.</li><li>Choose <b>Speed</b> and select normal, slower, or faster playback.</li>
+<li>Use slow motion for a short action that deserves attention, not for an entire interview.</li>
+<li>Speed up repetitive footage, such as setting up an event, only if viewers can still understand what is happening.</li>
+<li>Preview the sound. If changing speed makes voices sound strange, mute that clip's original audio and use a voice-over or music instead.</li>
+</ol>
+<p><b>FBLA-quality example:</b> A brief slow-motion shot can emphasize a volunteer handing out supplies. Keep interviews at a natural speed.</p>
+</div>
+</section>
+
+<section class="section" id="fbla"><h2>5. FBLA Score Guide: Edit Like a Competitor</h2>
+<p class="sub">This guide connects editing choices to the skills FBLA judges look for. It is a coaching checklist, not a replacement for the official rating sheet.</p>
+<div class="intro"><b>2026–2027 national topic shown by Georgia FBLA:</b> Create a video profiling a local person whose work or volunteer service benefits the community, and show how that example can inspire others. Confirm the current official topic and submission directions with your adviser before filming.</div>
+<div class="grid">
+<div class="card"><h3>1. Strong concept and story</h3><p>Make the topic obvious to someone who knows nothing about the person.</p><ul><li>Introduce the person and their role.</li><li>Show the community need or problem.</li><li>Show what the person actually does.</li><li>Explain who benefits and how.</li><li>End with an inspiring message or call to action.</li></ul></div>
+<div class="card"><h3>2. Advanced production skills</h3><p>Show a variety of techniques, but make each one count.</p><ul><li>Use more than one camera angle or shot size.</li><li>Include meaningful B-roll (supporting footage).</li><li>Use PIP or overlays to add proof or context.</li><li>Use titles, captions, and purposeful effects.</li><li>Keep the editing smooth and consistent.</li></ul></div>
+<div class="card"><h3>3. Professional sound and visuals</h3><ul><li>Record clear speech in a quiet place.</li><li>Keep background music below the voice.</li><li>Fade music in and out.</li><li>Keep colors, fonts, and framing consistent.</li><li>Use effects only when they improve meaning.</li></ul></div>
+<div class="card"><h3>4. Originality and copyright</h3><ul><li>Film your own interviews and supporting footage.</li><li>Use music, photos, and graphics you created or have permission to use.</li><li>Keep a list of every outside source.</li><li>Add readable end credits that identify creators and acknowledge outside materials.</li><li>Do not assume music is free just because it is online or inside an app.</li></ul></div>
+<div class="card"><h3>5. Flow and editing quality</h3><ul><li>Give the video a clear beginning, middle, and end.</li><li>Remove repeated ideas and long pauses.</li><li>Use cuts and transitions that fit the scene.</li><li>Make every shot connect to the main message.</li><li>Finish with a memorable conclusion.</li></ul></div>
+<div class="card"><h3>6. Submission and presentation</h3><ul><li>Follow the current time limit, file type, and submission directions.</li><li>Test the exported video on another device or player.</li><li>Prepare to explain your plan, tools, equipment, and techniques.</li><li>Be ready to show examples of how a technique improved the story.</li><li>Practice answering questions about your choices.</li></ul></div>
+</div>
+<div class="card" style="margin-top:14px"><h3>Suggested story structure</h3>
+<div class="step"><div class="num">1</div><div><b>Hook and introduction</b><br>Open with a powerful image, short quote, or question. Identify the person.</div></div>
+<div class="step"><div class="num">2</div><div><b>The need</b><br>Explain the community need or challenge the person is helping address.</div></div>
+<div class="step"><div class="num">3</div><div><b>Action</b><br>Show the person doing the work. Use interview clips and B-roll to support the story.</div></div>
+<div class="step"><div class="num">4</div><div><b>Impact</b><br>Explain who benefits. Use a specific example, fact, or quote when possible.</div></div>
+<div class="step"><div class="num">5</div><div><b>Inspiration and credits</b><br>End with what viewers can learn or do. Add source and production credits.</div></div>
+</div>
+<div class="card" style="margin-top:14px"><h3>Final judge-ready quality check</h3>
+<ul><li>☐ A viewer can identify the topic without an explanation.</li><li>☐ The video clearly shows how the person helps the community.</li><li>☐ Interview audio is clear and music never covers speech.</li><li>☐ There is a variety of useful shots, not just talking heads.</li><li>☐ PIP, filters, transitions, and effects support the message.</li><li>☐ Titles and captions are readable and error-free.</li><li>☐ The story has a strong opening, logical middle, and memorable ending.</li><li>☐ Credits identify creators and acknowledge outside content.</li><li>☐ The exported file opens and plays correctly.</li><li>☐ The team can explain its design decisions and editing process.</li></ul>
+</div>
+</section>
+
+<section class="section" id="practice"><h2>6. Practice Lab: Try the Editing Controls</h2><p class="sub">Move the controls and see how your editing choices change the sample project. These are pretend controls for practice, not live YouCut buttons.</p>
+<div class="card">
+<h3>Simulation A: Trim a clip</h3><p>Imagine you recorded a 20-second clip. The first and last few seconds are not useful. Drag the sliders to keep only the best part.</p>
+<div class="preview"><div><div class="scene">🏀</div><b>Sample clip: Basketball practice</b><br><small>20 seconds recorded</small></div></div>
+<div class="timeline"><b>Clip timeline</b><div class="track"><div class="selection" id="trimSelection" style="left:10%;width:75%"></div><div class="playhead"></div></div><div style="display:flex;justify-content:space-between;font-size:.85rem"><span>0 sec</span><span>20 sec</span></div></div>
+<div class="controls"><div><label for="trimStart">Keep from: <span id="startVal">2</span> sec</label><input id="trimStart" type="range" min="0" max="18" value="2"></div><div><label for="trimEnd">Keep until: <span id="endVal">17</span> sec</label><input id="trimEnd" type="range" min="2" max="20" value="17"></div></div>
+<div class="result" id="trimResult">Your edited clip is 15 seconds long.</div>
+</div>
+
+<div class="card" style="margin-top:16px">
+<h3>Simulation B: Choose the right speed</h3><p>Try changing the speed of a 10-second clip. A speed below 1× is slower. A speed above 1× is faster.</p>
+<label for="speed">Playback speed: <span id="speedVal">1× (normal)</span></label><input id="speed" type="range" min=".5" max="2.5" step=".25" value="1">
+<div class="result" id="speedResult">At 1× speed, the clip stays 10 seconds long.</div>
+<p><b>Think about it:</b> Would slow motion help viewers understand a fast movement? Would speeding up a person's speech make it harder to understand?</p>
+</div>
+
+<div class="card" style="margin-top:16px">
+<h3>Simulation C: Balance the sound</h3><p>Music should support the video, not cover up the speaker.</p>
+<div class="controls"><div><label for="voice">Voice volume: <span id="voiceVal">100%</span></label><input id="voice" type="range" min="0" max="100" value="100"></div><div><label for="music">Music volume: <span id="musicVal">25%</span></label><input id="music" type="range" min="0" max="100" value="25"></div></div>
+<div class="result" id="audioResult">Good balance: the voice is much louder than the background music.</div>
+</div>
+
+<div class="card" style="margin-top:16px">
+<h3>Simulation D: Add a title</h3><p>Type a short title. A good title tells viewers what the video is about.</p>
+<label for="titleText">Your title</label><input id="titleText" type="text" maxlength="45" value="Our Robotics Challenge">
+<label for="titleColor">Title color</label><select id="titleColor"><option value="#ffffff">White</option><option value="#ffd166">Gold</option><option value="#91c8ff">Light blue</option></select>
+<div class="preview" style="margin-top:12px"><div><div class="scene">🤖</div><small>ROBOTICS DEMONSTRATION</small></div><div class="overlay" id="titlePreview">Our Robotics Challenge</div></div>
+</div>
+</section>
+
+<section class="section" id="quiz"><h2>7. Check Yourself</h2><p class="sub">Choose the best answer for each question. Then check your score.</p>
+<div class="card" id="quizBox">
+<div class="quizq"><p>1. Which tool removes extra time from the beginning or end of a clip?</p><label><input type="radio" name="q1" value="a"> Filter</label><label><input type="radio" name="q1" value="b"> Trim</label><label><input type="radio" name="q1" value="c"> Export</label></div>
+<div class="quizq"><p>2. What does the timeline show?</p><label><input type="radio" name="q2" value="a"> The order and length of your clips</label><label><input type="radio" name="q2" value="b"> Your phone battery</label><label><input type="radio" name="q2" value="c"> Your internet speed</label></div>
+<div class="quizq"><p>3. Your music is louder than your narration. What should you do?</p><label><input type="radio" name="q3" value="a"> Add another filter</label><label><input type="radio" name="q3" value="b"> Make the music louder</label><label><input type="radio" name="q3" value="c"> Lower the music volume</label></div>
+<div class="quizq"><p>4. What should you do before exporting?</p><label><input type="radio" name="q4" value="a"> Preview the full video and check it</label><label><input type="radio" name="q4" value="b"> Delete every clip</label><label><input type="radio" name="q4" value="c"> Add as many effects as possible</label></div>
+<div class="quizq"><p>5. What is a transition?</p><label><input type="radio" name="q5" value="a"> A video file name</label><label><input type="radio" name="q5" value="b"> The way one clip changes to the next</label><label><input type="radio" name="q5" value="c"> A type of microphone</label></div>
+<button onclick="gradeQuiz()">Check my answers</button> <button class="secondary" onclick="resetQuiz()">Try again</button><div id="quizResult" aria-live="polite"></div>
+</div></section>
+
+<section class="section" id="project"><h2>8. Final Project: FBLA Community Profile Video</h2><p class="sub">Show that you can use the editing tools to tell a clear, compelling community story. Follow the current event time limit and submission rules.</p>
+<div class="card"><h3>Project challenge: Profile a community changemaker</h3><p>For the 2026–2027 national topic listed by Georgia FBLA, create a video profiling a local person whose work or volunteer service benefits the community. Show what the person does, who benefits, and how the example can inspire others. Confirm the official topic and your Georgia submission requirements with your adviser.</p>
+<h3>Project checklist</h3>
+<ul><li>☐ Include original interview footage and supporting B-roll where possible.</li><li>☐ Clearly introduce the person and explain their community impact.</li><li>☐ Include at least 3 useful shots or visual moments, not just repeated talking-head footage.</li><li>☐ Put the clips in a clear order.</li><li>☐ Trim away parts that do not help your story.</li><li>☐ Add a title or useful text label.</li><li>☐ Include narration or music. Keep the sound easy to hear.</li><li>☐ Use transitions and special effects purposefully, including at least one advanced technique such as PIP, overlay, or a carefully timed effect.</li><li>☐ Fade music in and out, and keep it below any speaking.</li><li>☐ Add end credits that identify creators and acknowledge outside media.</li><li>☐ Preview the entire video and fix mistakes.</li><li>☐ Export the final video using the settings your teacher requested.</li></ul>
+<h3>Before you submit, ask yourself:</h3><p>Can a viewer understand my message? Can they hear the important sound? Did I use effects to help the story instead of distract from it?</p></div>
+</section>
+
+<section class="section" id="glossary"><h2>9. Index of Key Terms</h2><p class="sub">Search for a word to find its meaning. These definitions use student-friendly language.</p>
+<input id="glossarySearch" type="text" placeholder="Search a term, like trim or export..." aria-label="Search key terms">
+<div class="glossary" id="glossaryList" style="margin-top:14px">
+<div class="term"><b>Aspect ratio</b><p>The shape of the video frame, such as wide or square.</p></div>
+<div class="term"><b>Audio</b><p>Sound in a video, such as voices, music, or sound effects.</p></div>
+<div class="term"><b>Auto captions</b><p>A tool that turns spoken words into text on the screen. Check it for mistakes.</p></div>
+<div class="term"><b>Clip</b><p>A short piece of video or a single photo in your project.</p></div>
+<div class="term"><b>Crop</b><p>Cutting off the edges of a picture to change what viewers see.</p></div>
+<div class="term"><b>Export</b><p>Creating the finished video file so it can be watched or shared.</p></div>
+<div class="term"><b>Fade</b><p>A gradual change, such as sound slowly getting louder or quieter.</p></div>
+<div class="term"><b>Filter</b><p>A preset look that changes the colors or style of a video.</p></div>
+<div class="term"><b>Frame</b><p>One still image in a video. Many frames shown quickly create motion.</p></div>
+<div class="term"><b>Merge</b><p>Joining clips or media together in one project.</p></div>
+<div class="term"><b>Overlay</b><p>A picture, video, or text placed on top of another video.</p></div>
+<div class="term"><b>PIP (Picture-in-Picture)</b><p>A smaller video or picture shown on top of the main video.</p></div>
+<div class="term"><b>Resolution</b><p>The amount of detail in a video, often described by numbers such as 1080p.</p></div>
+<div class="term"><b>Split</b><p>Cutting one clip into two separate parts at a chosen point.</p></div>
+<div class="term"><b>Timeline</b><p>The editing area that shows clips and audio in the order they play.</p></div>
+<div class="term"><b>Transition</b><p>An effect that changes from one clip to the next.</p></div>
+<div class="term"><b>Trim</b><p>Removing time from the beginning or end of a clip.</p></div>
+<div class="term"><b>Volume</b><p>How loud or quiet a sound is.</p></div>
+<div class="term"><b>Watermark</b><p>A logo or text placed over a video, often to show who made it.</p></div>
+<div class="term"><b>Keyframe</b><p>A point that tells an editing tool where an effect or movement should start or change.</p></div>
+<div class="term"><b>Chroma key</b><p>A tool that removes a chosen color, often green, to replace the background.</p></div>
+<div class="term"><b>Speed</b><p>How quickly or slowly a clip plays.</p></div>
+
+<div class="term"><b>B-roll</b><p>Extra footage that supports the main story, such as showing a person at work while their interview audio plays.</p></div>
+<div class="term"><b>Fade in</b><p>A gradual start where sound or a picture slowly becomes stronger or easier to see.</p></div>
+<div class="term"><b>Fade out</b><p>A gradual ending where sound or a picture slowly becomes quieter or less visible.</p></div>
+<div class="term"><b>Filter strength</b><p>How strongly a filter changes the look of a clip.</p></div>
+<div class="term"><b>FX / Special effect</b><p>A visual change used to create emphasis, mood, or a special look.</p></div>
+<div class="term"><b>Lower third</b><p>A text label near the bottom of the screen that identifies a person or place.</p></div>
+<div class="term"><b>Music bed</b><p>Background music that plays underneath speech or other video sounds.</p></div>
+<div class="term"><b>Opacity</b><p>How see-through an image, video, or text layer is.</p></div>
+<div class="term"><b>PIP</b><p>Picture-in-Picture: a smaller video or photo placed over the main video.</p></div>
+<div class="term"><b>Voice-over</b><p>A person's recorded voice added over video footage.</p></div>
+<div class="term"><b>Shot size</b><p>How much of the subject appears in the frame, such as a close-up or wide shot.</p></div>
+<div class="term"><b>Call to action</b><p>A closing message that encourages viewers to do something helpful or take a next step.</p></div>
+</div>
+</section>
+
+<section class="section"><h2>10. Helpful Resources</h2><div class="card"><p>App layouts and features can change. If a button is in a different place, look for the tool name or a similar icon.</p><ul><li><a href="https://apps.apple.com/us/app/youcut-ai-video-editor/id1620499741" target="_blank" rel="noopener">YouCut on the Apple App Store</a></li><li><a href="https://play.google.com/store/apps/details?id=com.camerasideas.trimmer" target="_blank" rel="noopener">YouCut on Google Play</a></li><li><a href="https://www.youtube.com/@YouCutApp" target="_blank" rel="noopener">YouCut official tutorial channel</a></li></ul><p><b>Media safety:</b> Use your own recordings or media you have permission to use. Follow your teacher's rules before recording classmates or sharing videos online.</p></div></section>
+</main>
+<footer><b>YouCut Video Editing Lab</b><br>Learn the tools. Make thoughtful choices. Tell a story that matters.</footer>
+<script>
+const start=document.getElementById('trimStart'),end=document.getElementById('trimEnd');
+function updateTrim(){
+ let s=+start.value,e=+end.value;
+ if(s>=e){if(document.activeElement===start){s=Math.max(0,e-1);start.value=s}else{e=Math.min(20,s+1);end.value=e}}
+ document.getElementById('startVal').textContent=s;document.getElementById('endVal').textContent=e;
+ const sel=document.getElementById('trimSelection');sel.style.left=(s/20*100)+'%';sel.style.width=((e-s)/20*100)+'%';
+ document.getElementById('trimResult').textContent=`You kept ${e-s} seconds of video (from ${s} to ${e} seconds).`;
+}
+start.addEventListener('input',updateTrim);end.addEventListener('input',updateTrim);
+const speed=document.getElementById('speed');
+speed.addEventListener('input',()=>{let v=+speed.value;document.getElementById('speedVal').textContent=v+'×'+(v===1?' (normal)':v<1?' (slower)':' (faster)');document.getElementById('speedResult').textContent=`A 10-second clip will play for about ${(10/v).toFixed(1)} seconds at ${v}× speed.`});
+['voice','music'].forEach(id=>document.getElementById(id).addEventListener('input',()=>{
+ let v=+document.getElementById('voice').value,m=+document.getElementById('music').value;
+ document.getElementById('voiceVal').textContent=v+'%';document.getElementById('musicVal').textContent=m+'%';
+ let msg=m===0?'The music is muted.':m>v?'The music may cover the voice. Lower it so the speaker can be heard.':m>55?'The music may be too loud for narration. Try lowering it.':m<=35&&v>=65?'Good balance: the voice is much louder than the background music.':'Listen carefully and make sure the voice is easy to hear.';
+ document.getElementById('audioResult').textContent=msg;
+}));
+function updateTitle(){let t=document.getElementById('titleText').value.trim();document.getElementById('titlePreview').textContent=t||'Your video title';document.getElementById('titlePreview').style.color=document.getElementById('titleColor').value}
+document.getElementById('titleText').addEventListener('input',updateTitle);document.getElementById('titleColor').addEventListener('change',updateTitle);
+function gradeQuiz(){let answers={q1:'b',q2:'a',q3:'c',q4:'a',q5:'b'},score=0;for(let q in answers){let chosen=document.querySelector(`input[name="${q}"]:checked`);if(chosen&&chosen.value===answers[q])score++}let msg=score===5?'Excellent work! You understand the basics.':score>=3?'Good effort! Review the lessons for the questions you missed.':'Keep practicing. Review the core tools, then try again.';document.getElementById('quizResult').innerHTML=`<div class="result"><b>Your score: ${score} out of 5.</b><br>${msg}</div>`}
+function resetQuiz(){document.querySelectorAll('#quizBox input[type=radio]').forEach(x=>x.checked=false);document.getElementById('quizResult').innerHTML=''}
+document.getElementById('glossarySearch').addEventListener('input',e=>{let q=e.target.value.toLowerCase();document.querySelectorAll('#glossaryList .term').forEach(el=>{el.style.display=el.textContent.toLowerCase().includes(q)?'':'none'})});
+</script>
+</body>
+</html>
